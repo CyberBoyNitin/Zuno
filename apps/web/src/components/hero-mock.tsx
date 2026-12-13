@@ -23,7 +23,7 @@ function TrafficBars() {
         <span
           key={i}
           style={{ height: `${h}%`, animationDelay: `${i * 120}ms` }}
-          className="be-rise w-full rounded-sm bg-ink-1/80"
+          className="zuno-rise w-full rounded-sm bg-ink-1/80"
         />
       ))}
     </div>
@@ -32,7 +32,7 @@ function TrafficBars() {
 
 export function HeroMock() {
   return (
-    <figure aria-label="Illustrative preview of the BerrelEye request ledger">
+    <figure aria-label="Illustrative preview of the Zuno request ledger">
       <div className="overflow-hidden rounded-xl border border-line-1 bg-card shadow-pop">
         {/* window chrome */}
         <div className="flex items-center gap-1.5 border-b border-line-1 bg-raise px-4 py-2.5">
@@ -40,7 +40,7 @@ export function HeroMock() {
           <span className="h-2.5 w-2.5 rounded-full bg-line-2" aria-hidden="true" />
           <span className="h-2.5 w-2.5 rounded-full bg-line-2" aria-hidden="true" />
           <span className="tnum ml-2 truncate font-mono text-[11px] text-ink-3">
-            berreleye · request ledger
+            zuno · request ledger
           </span>
           <span className="ml-auto hidden sm:inline">
             <Pill tone="live">illustrative preview</Pill>
@@ -53,12 +53,12 @@ export function HeroMock() {
               <li
                 key={r.id}
                 style={{ animationDelay: `${i * 1.8}s` }}
-                className="be-row-cycle flex items-center gap-3 px-4 py-3"
+                className="zuno-row-cycle flex items-center gap-3 px-4 py-3"
               >
                 <span
                   aria-hidden="true"
                   style={{ animationDelay: `${i * 1.8}s` }}
-                  className="be-row-cycle-active-dot be-row-dot h-1.5 w-1.5 shrink-0 rounded-full bg-ink-1"
+                  className="zuno-row-cycle-active-dot zuno-row-dot h-1.5 w-1.5 shrink-0 rounded-full bg-ink-1"
                 />
                 <span className="tnum min-w-0 flex-1 truncate font-mono text-xs text-ink-1">
                   {r.id}

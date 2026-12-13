@@ -96,7 +96,7 @@ export default function RequestsPage() {
               </TableHeader>
               <TableBody>
                 {rows.map((r, i) => (
-                  <TableRow key={r.id || r.request_id} className="be-rise" style={{ animationDelay: `${Math.min(i, 14) * 30}ms` }}>
+                  <TableRow key={r.id || r.request_id} className="zuno-rise" style={{ animationDelay: `${Math.min(i, 14) * 30}ms` }}>
                     <TableCell className="font-mono text-xs tnum">{formatDateTime(r.created_at)}</TableCell>
                     <TableCell>
                       <Link href={`/dashboard/requests/${encodeURIComponent(r.request_id || r.id)}`} className="font-mono text-xs text-accent underline-offset-2 hover:underline">
@@ -122,7 +122,7 @@ export default function RequestsPage() {
           </div>
           <div className="space-y-2 md:hidden">
             {rows.map((r, i) => (
-              <article key={r.id || r.request_id} style={{ animationDelay: `${Math.min(i, 9) * 40}ms` }} className="be-rise rounded-lg border border-line-1 bg-card p-3 shadow-card">
+              <article key={r.id || r.request_id} style={{ animationDelay: `${Math.min(i, 9) * 40}ms` }} className="zuno-rise rounded-lg border border-line-1 bg-card p-3 shadow-card">
                 <div className="flex items-center justify-between gap-2">
                   <Link href={`/dashboard/requests/${encodeURIComponent(r.request_id || r.id)}`} className="font-mono text-xs text-accent underline-offset-2">
                     {shortId(r.request_id || r.id)}

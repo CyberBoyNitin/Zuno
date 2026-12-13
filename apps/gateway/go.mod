@@ -1,4 +1,4 @@
-module github.com/CyberBoyNitin/BerrelEye/apps/gateway
+module github.com/CyberBoyNitin/Zuno/apps/gateway
 
 go 1.26.0
 

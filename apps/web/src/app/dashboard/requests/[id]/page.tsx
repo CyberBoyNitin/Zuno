@@ -47,7 +47,7 @@ export default function RequestDetailPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="space-y-5">
-      <div className="be-rise min-w-0 space-y-2">
+      <div className="zuno-rise min-w-0 space-y-2">
         <Link href="/dashboard/requests" className="inline-flex min-h-[32px] items-center gap-1 font-mono text-xs text-ink-3 transition-colors duration-150 ease-out hover:text-ink-1">
           <ArrowLeft size={13} aria-hidden /> Requests
         </Link>
@@ -73,7 +73,7 @@ export default function RequestDetailPage({ params }: { params: Promise<{ id: st
 
       {!loading && !error && detail ? (
         <div className="space-y-4">
-          <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1" aria-label="Routing timeline">
+          <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1" aria-label="Routing timeline">
             <SectionHead
               eyebrow="Routing"
               title="Routing timeline"
@@ -122,7 +122,7 @@ export default function RequestDetailPage({ params }: { params: Promise<{ id: st
             </div>
           </Spot>
 
-          <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2" aria-label="Metadata">
+          <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2" aria-label="Metadata">
             <SectionHead
               eyebrow="Trace"
               title="Metadata"
@@ -153,7 +153,7 @@ export default function RequestDetailPage({ params }: { params: Promise<{ id: st
             </div>
           </Spot>
 
-          <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-3" aria-label="Routing decision">
+          <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-3" aria-label="Routing decision">
             <SectionHead
               eyebrow="Decision"
               title="Routing decision"

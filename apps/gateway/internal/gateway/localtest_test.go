@@ -3,7 +3,7 @@ package gateway
 import (
 	"testing"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 // Local-testing sentinel fallback (prompt.md): only the exact sentinel key

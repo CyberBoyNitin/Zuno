@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Hash } from "@/components/icons";
 import { CopyButton } from "./copy-button";
 
-export const metadata: Metadata = { title: "Docs — BerrelEye" };
+export const metadata: Metadata = { title: "Docs — Zuno" };
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -55,8 +55,8 @@ export default function DocsPage() {
       <header className="sticky top-0 z-40 border-b border-line-1 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-accent-ink">B</span>
-            <span className="text-sm font-semibold text-ink-1">BerrelEye</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-accent-ink">Z</span>
+            <span className="text-sm font-semibold text-ink-1">Zuno</span>
             <span className="font-mono text-[11px] text-ink-3">/ docs</span>
           </Link>
           <div className="flex h-11 items-center gap-5 text-[13px]">
@@ -67,7 +67,7 @@ export default function DocsPage() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="be-rise py-10">
+        <div className="zuno-rise py-10">
           <p className="font-mono text-[11px] uppercase tracking-wide text-ink-3">Documentation</p>
           <h1 className="mt-2 max-w-2xl text-3xl font-semibold leading-none tracking-tighter text-balance text-ink-1">Ship cheaper LLM traffic in an afternoon.</h1>
           <p className="measure mt-3 text-[14px] leading-6 text-ink-2">
@@ -92,7 +92,7 @@ export default function DocsPage() {
                 <li>Point your OpenAI base URL at the gateway and send a request.</li>
                 <li>Watch it land in <Link href="/dashboard/requests" className={DOCS_LINK}>/dashboard/requests</Link> with tokens, cost, and routing.</li>
               </ol>
-              <Pre code={`export BERRELEYE_KEY="sk_live_xxx"\ncurl ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $BERRELEYE_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'`} />
+              <Pre code={`export ZUNO_KEY="sk_live_xxx"\ncurl ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $ZUNO_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'`} />
             </Section>
 
             <Section id="auth" title="Authentication">
@@ -103,18 +103,18 @@ export default function DocsPage() {
 
             <Section id="chat" title="Chat Completions">
               <p><code className={CODE}>POST /v1/chat/completions</code> — OpenAI-compatible JSON. Supports model, messages, temperature, max_tokens / max_completion_tokens, stop, response_format (where the provider supports it), and tools.</p>
-              <Pre code={`curl ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $BERRELEYE_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "model": "auto",\n    "messages": [{"role": "user", "content": "Explain quantum computing simply."}],\n    "temperature": 0.2\n  }'`} />
+              <Pre code={`curl ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $ZUNO_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "model": "auto",\n    "messages": [{"role": "user", "content": "Explain quantum computing simply."}],\n    "temperature": 0.2\n  }'`} />
               <p>Unsupported parameters are rejected or explained — never silently reinterpreted when that would change behavior.</p>
             </Section>
 
             <Section id="streaming" title="Streaming">
               <p>Pass <code className={CODE}>&quot;stream&quot;: true</code>. The gateway forwards provider chunks without buffering the full response. TTFT and total latency are recorded.</p>
-              <Pre code={`curl -N ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $BERRELEYE_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "auto", "stream": true, "messages": [{"role": "user", "content": "Count to 5."}]}'`} />
+              <Pre code={`curl -N ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $ZUNO_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "auto", "stream": true, "messages": [{"role": "user", "content": "Count to 5."}]}'`} />
             </Section>
 
             <Section id="models" title="Models">
               <p><code className={CODE}>GET /v1/models</code> lists enabled registry entries with model cost rates (per 1M tokens), context window, capabilities, and quality/latency tiers. Cost math: <code className={CODE}>input/1M × input_price + output/1M × output_price</code>. Missing provider usage is estimated and marked as estimated.</p>
-              <Pre code={`curl ${API}/v1/models -H "Authorization: Bearer $BERRELEYE_KEY"`} />
+              <Pre code={`curl ${API}/v1/models -H "Authorization: Bearer $ZUNO_KEY"`} />
             </Section>
 
             <Section id="routing" title="Routing">
@@ -124,7 +124,7 @@ export default function DocsPage() {
 
             <Section id="caching" title="Caching">
               <p>Exact cache preferred; semantic cache is opt-in with a configurable threshold. Bypass per request with <code className={CODE}>X-AI-Cache: no-store</code>. Tool calls, transactions, and rapidly-changing private data default off.</p>
-              <Pre code={`curl ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $BERRELEYE_KEY" \\\n  -H "X-AI-Cache: no-store" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "auto", "messages": [{"role": "user", "content": "Live balance?"}]}'`} />
+              <Pre code={`curl ${API}/v1/chat/completions \\\n  -H "Authorization: Bearer $ZUNO_KEY" \\\n  -H "X-AI-Cache: no-store" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "auto", "messages": [{"role": "user", "content": "Live balance?"}]}'`} />
             </Section>
 
             <Section id="errors" title="Errors">

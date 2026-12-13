@@ -83,7 +83,7 @@ export default function ModelsPage() {
               </TableHeader>
               <TableBody>
                 {rows.map((m, i) => (
-                  <TableRow key={`${m.provider ?? ""}:${m.model}`} className="be-rise" style={{ animationDelay: `${Math.min(i, 14) * 30}ms` }}>
+                  <TableRow key={`${m.provider ?? ""}:${m.model}`} className="zuno-rise" style={{ animationDelay: `${Math.min(i, 14) * 30}ms` }}>
                     <TableCell className="font-mono text-xs font-medium">{m.model}</TableCell>
                     <TableCell className="font-mono text-xs">{m.provider ?? "—"}</TableCell>
                     <TableCell className="text-right font-mono text-xs tnum">{formatInt(m.requests)}</TableCell>
@@ -104,7 +104,7 @@ export default function ModelsPage() {
           </div>
           <div className="space-y-2 md:hidden">
             {rows.map((m, i) => (
-              <article key={`${m.provider ?? ""}:${m.model}`} style={{ animationDelay: `${Math.min(i, 9) * 40}ms` }} className="be-rise rounded-lg border border-line-1 bg-card p-3 shadow-card">
+              <article key={`${m.provider ?? ""}:${m.model}`} style={{ animationDelay: `${Math.min(i, 9) * 40}ms` }} className="zuno-rise rounded-lg border border-line-1 bg-card p-3 shadow-card">
                 <p className="break-all font-mono text-xs font-medium text-ink-1">{m.model}</p>
                 <p className="mt-0.5 font-mono text-[11px] text-ink-3">{m.provider ?? "—"}</p>
                 <dl className="mt-2 grid grid-cols-3 gap-x-4 gap-y-1.5 border-t border-line-1 pt-2">

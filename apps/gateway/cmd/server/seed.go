@@ -3,11 +3,11 @@ package main
 import (
 	"os"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/auth"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/config"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/gateway"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/store"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/auth"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/gateway"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/store"
 )
 
 // Seed installs the model registry always, plus a demo org with sample
@@ -40,9 +40,9 @@ func Seed(st store.Store, demo bool) {
 		return
 	}
 	pw, _ := auth.HashPassword("demo1234!")
-	u, err := st.CreateUser("demo@berreleye.dev", pw)
+	u, err := st.CreateUser("demo@zuno.dev", pw)
 	if err != nil {
-		if u, err = st.GetUserByEmail("demo@berreleye.dev"); err != nil {
+		if u, err = st.GetUserByEmail("demo@zuno.dev"); err != nil {
 			return
 		}
 	}
@@ -68,7 +68,7 @@ func Seed(st store.Store, demo bool) {
 	// Optional local-development key. Never set this in a shared or public
 	// deployment; the launcher uses it so a fresh checkout can be wired into
 	// a harness without a dashboard round-trip.
-	if devKey := os.Getenv("BERRELEYE_DEV_KEY"); devKey != "" {
+	if devKey := os.Getenv("ZUNO_DEV_KEY"); devKey != "" {
 		if _, err := st.GetAPIKeyByHash(auth.HashKey(devKey)); err != nil {
 			_ = st.CreateAPIKey(&models.APIKey{OrganizationID: org.ID, Name: "local-dev",
 				Environment: "test", KeyPrefix: devKey[:min(12, len(devKey))],

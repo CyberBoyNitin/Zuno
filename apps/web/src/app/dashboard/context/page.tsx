@@ -76,7 +76,7 @@ export default function ContextPage() {
       {!loading && !error && data && summary ? (
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1" aria-label="Bytes saved">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1" aria-label="Bytes saved">
               <h2 className="text-xs font-medium text-ink-2">Bytes saved · 30d</h2>
               <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tnum text-accent">
                 {formatInt(summary.bytes_saved)}
@@ -85,7 +85,7 @@ export default function ContextPage() {
                 {formatInt(summary.original_bytes)} → {formatInt(summary.compressed_bytes)} bytes
               </p>
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2" aria-label="Reduction">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2" aria-label="Reduction">
               <h2 className="text-xs font-medium text-ink-2">Reduction</h2>
               <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tnum text-ink-1">
                 {formatPct(summary.reduction_percent / 100)}
@@ -94,7 +94,7 @@ export default function ContextPage() {
                 {formatInt(summary.messages_compressed)} messages across {formatInt(summary.requests)} requests
               </p>
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-3" aria-label="Tokens saved">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-3" aria-label="Tokens saved">
               <h2 className="text-xs font-medium text-ink-2">Tokens saved · 30d</h2>
               <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tnum text-ink-1">
                 {formatInt(summary.tokens_saved)}
@@ -103,7 +103,7 @@ export default function ContextPage() {
                 {formatInt(summary.fallbacks)} fail-open pass{summary.fallbacks === 1 ? "" : "es"}
               </p>
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-4" aria-label="Engine status">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-4" aria-label="Engine status">
               <h2 className="text-xs font-medium text-ink-2">Engine</h2>
               <div className="mt-2">
                 <Pill tone={engine?.reachable ? "live" : "warn"}>

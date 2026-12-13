@@ -1,6 +1,6 @@
 package usage
 
-import "github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+import "github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 
 // Calculate implements: input_cost = in/1M * input_price,
 // output_cost = out/1M * output_price. Prices come from the model

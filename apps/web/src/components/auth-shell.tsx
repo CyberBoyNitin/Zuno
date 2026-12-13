@@ -30,13 +30,13 @@ export function AuthShell({
   return (
     <div className="grid min-h-screen bg-paper lg:grid-cols-[1.1fr_1fr]">
       {/* Brand panel — fixed black in both themes, live WebGL underneath */}
-      <div className="be-grain relative hidden overflow-hidden border-r border-line-1 bg-[#0A0A0A] text-[#FAFAFA] lg:flex lg:flex-col lg:justify-between lg:p-10">
+      <div className="zuno-grain relative hidden overflow-hidden border-r border-line-1 bg-[#0A0A0A] text-[#FAFAFA] lg:flex lg:flex-col lg:justify-between lg:p-10">
         <WebGLBackground variant="ink" />
-        <Link href="/" className="relative flex items-center gap-2" aria-label="BerrelEye home">
+        <Link href="/" className="relative flex items-center gap-2" aria-label="Zuno home">
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#FAFAFA] font-mono text-sm font-bold text-[#0A0A0A]">
-            B
+            Z
           </span>
-          <span className="font-display text-sm font-semibold tracking-tight">BerrelEye</span>
+          <span className="font-display text-sm font-semibold tracking-tight">Zuno</span>
         </Link>
         <div className="relative">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-60">
@@ -62,14 +62,14 @@ export function AuthShell({
 
       {/* Form column */}
       <div className="relative flex items-center justify-center overflow-x-clip px-4 py-12">
-        <div aria-hidden="true" className="be-grid-bg pointer-events-none absolute inset-0 lg:hidden" />
-        <div className="be-rise relative w-full max-w-sm">
+        <div aria-hidden="true" className="zuno-grid-bg pointer-events-none absolute inset-0 lg:hidden" />
+        <div className="zuno-rise relative w-full max-w-sm">
           <div className="mb-6 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2 lg:hidden">
               <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-accent-ink">
-                B
+                Z
               </span>
-              <span className="text-sm font-semibold text-ink-1">BerrelEye</span>
+              <span className="text-sm font-semibold text-ink-1">Zuno</span>
             </Link>
             <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3 lg:inline">
               {eyebrow}

@@ -17,13 +17,13 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "BerrelEye — Mission Control for AI Spend",
-    template: "%s · BerrelEye",
+    default: "Zuno — Mission Control for AI Spend",
+    template: "%s · Zuno",
   },
   description:
-    "Point your OpenAI-compatible traffic at BerrelEye. We track real costs, route to cheaper models, and prove every dollar saved.",
+    "Point your OpenAI-compatible traffic at Zuno. We track real costs, route to cheaper models, and prove every dollar saved.",
   openGraph: {
-    title: "BerrelEye — Mission Control for AI Spend",
+    title: "Zuno — Mission Control for AI Spend",
     description:
       "Track real LLM costs, route to cheaper models, and prove every dollar saved.",
     type: "website",
@@ -62,9 +62,9 @@ export default function RootLayout({
             gap={8}
             toastOptions={{
               style: {
-                background: "var(--be-overlay)",
-                color: "var(--be-ink-1)",
-                border: "1px solid var(--be-line-1)",
+                background: "var(--zuno-overlay)",
+                color: "var(--zuno-ink-1)",
+                border: "1px solid var(--zuno-line-1)",
                 borderRadius: "12px",
               },
             }}

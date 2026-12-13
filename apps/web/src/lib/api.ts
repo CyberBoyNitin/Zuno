@@ -1,4 +1,4 @@
-// BerrelEye dashboard API client.
+// Zuno dashboard API client.
 //
 // All dashboard data comes from the Go gateway over HTTP with a session
 // cookie (credentials: "include"). Never hard-code metrics in pages —

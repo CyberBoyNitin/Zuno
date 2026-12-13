@@ -6,7 +6,7 @@ package providers
 import (
 	"context"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 type Params struct {

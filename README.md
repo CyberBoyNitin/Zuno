@@ -1,13 +1,13 @@
-# BerrelEye + ContextDrop
+# Zuno + ContextDrop
 
 **One stack for cheaper model traffic and smaller agent context.**
 
 > "Cloudflare for LLM cost optimization" was the internal mental model for
-> BerrelEye. ContextDrop adds evidence-preserving context compression. Together
+> Zuno. ContextDrop adds evidence-preserving context compression. Together
 > they are one local-first product: point a harness at the gateway and it gets
 > both automatically.
 
-- **BerrelEye** (Go) is an OpenAI-compatible gateway: it records real cost,
+- **Zuno** (Go) is an OpenAI-compatible gateway: it records real cost,
   routes to cheaper models, caches, enforces budgets, and redacts PII.
 - **ContextDrop** (Rust) deterministically compresses build logs, test output,
   and structured logs while protecting errors, stack frames, and assertions.
@@ -17,7 +17,7 @@ routing, and provider execution. Large `tool` messages arrive at the model
 smaller; no agent has to remember to call a tool. ContextDrop's stdio MCP server
 is also installed, so the same harness can compress a log file explicitly.
 
-Both projects remain free and open source: BerrelEye is MIT, the embedded
+Both projects remain free and open source: Zuno is MIT, the embedded
 ContextDrop component is Apache-2.0. Self-host it — no subscription or
 per-request fee.
 
@@ -30,14 +30,14 @@ per-request fee.
 Requires Python 3.9+, Go 1.22+, Rust 1.85+, and Node 18+.
 
 ```powershell
-python scripts/berreleye.py up --with-web
-python scripts/integrate.py --harness auto --api-key sk-berreleye-local-dev
+python scripts/zuno.py up --with-web
+python scripts/integrate.py --harness auto --api-key sk-zuno-local-dev
 ```
 
 `up` builds missing binaries, starts ContextDrop on `127.0.0.1:8787`, starts the
 gateway on `127.0.0.1:8080`, and prints the local key. The bundled dev key only
 exists because `SEED_DEMO` defaults to true — never use it outside a trusted
-machine. Stop everything with `python scripts/berreleye.py down`.
+machine. Stop everything with `python scripts/zuno.py down`.
 
 ### Docker
 
@@ -49,7 +49,7 @@ docker compose up --build
 
 - Gateway: http://localhost:8080 (`/health`, `/ready`, `/v1/*`)
 - ContextDrop API + dashboard: http://localhost:8787
-- BerrelEye dashboard: http://localhost:3000
+- Zuno dashboard: http://localhost:3000
 
 The Compose stack publishes ContextDrop on loopback only. The API is
 unauthenticated, so never expose it to an untrusted network.
@@ -58,7 +58,7 @@ unauthenticated, so never expose it to an untrusted network.
 
 ```bash
 curl http://localhost:8080/v1/chat/completions \
-  -H "Authorization: Bearer sk-berreleye-local-dev" \
+  -H "Authorization: Bearer sk-zuno-local-dev" \
   -H "Content-Type: application/json" \
   -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
@@ -77,7 +77,7 @@ numbers, aggregated per organization.
 HARNESS (OpenCode, Codex, Cursor, Claude Code, Gemini, Windsurf, ...)
    |  OpenAI-compatible /v1  +  ContextDrop MCP tools
    v
-BERRELEYE GATEWAY :8080
+ZUNO GATEWAY :8080
    |  auth -> VALIDATE -> CONTEXTDROP COMPRESS -> policy -> budget
    |        -> PII -> cache -> routing -> provider (retry/fallback)
    |        -> cost -> telemetry -> OpenAI-compatible response
@@ -109,20 +109,20 @@ instruction entries. Every file it changes is backed up first, and rerunning is
 idempotent.
 
 ```powershell
-python scripts/integrate.py --harness auto --api-key sk-berreleye-local-dev
-# Make BerrelEye the default provider for every prompt:
-python scripts/integrate.py --harness opencode --set-default --api-key sk-berreleye-local-dev
+python scripts/integrate.py --harness auto --api-key sk-zuno-local-dev
+# Make Zuno the default provider for every prompt:
+python scripts/integrate.py --harness opencode --set-default --api-key sk-zuno-local-dev
 python scripts/integrate.py --harness all --dry-run
 ```
 
 `--set-default` sets OpenCode's `model` and `small_model` to
-`berreleye/<model>` (`--model`, default `kc/openrouter/free`). The gateway then
+`zuno/<model>` (`--model`, default `kc/openrouter/free`). The gateway then
 receives every prompt and every token. That model is forwarded to the
 OpenAI-compatible upstream configured by `OPENAI_COMPAT_BASE_URL` — for this
-machine, OmniRoute. Keep that upstream running (`python scripts/berreleye.py up
---with-upstream` starts it if needed) and verify with `berreleye.py doctor`.
+machine, OmniRoute. Keep that upstream running (`python scripts/zuno.py up
+--with-upstream` starts it if needed) and verify with `zuno.py doctor`.
 
-| Harness | BerrelEye provider | ContextDrop MCP | Agent policy |
+| Harness | Zuno provider | ContextDrop MCP | Agent policy |
 | --- | --- | --- | --- |
 | OpenCode | automatic | automatic | `AGENTS.md` |
 | Codex | automatic | automatic | `AGENTS.md` |
@@ -134,7 +134,7 @@ machine, OmniRoute. Keep that upstream running (`python scripts/berreleye.py up
 
 Claude Code, Claude Desktop, and Gemini CLI speak Anthropic or Gemini APIs, not
 OpenAI `/v1/chat/completions`. The installer still gives them ContextDrop and
-the usage policy; BerrelEye becomes their provider only once an Anthropic- or
+the usage policy; Zuno becomes their provider only once an Anthropic- or
 Gemini-compatible ingress is added. See [docs/HARNESSES.md](docs/HARNESSES.md)
 for manual steps and exact config paths.
 
@@ -171,7 +171,7 @@ apps/ml-service         FastAPI: PII detection, embeddings, classifier experimen
 apps/web                Next.js dashboard + landing + docs (Context page)
 apps/contextdrop        Embedded Rust engine: core, CLI, stdio MCP, local API, dashboard
 infra/migrations        Postgres migrations (003 = compression telemetry)
-scripts/berreleye.py    Combined launcher / doctor
+scripts/zuno.py    Combined launcher / doctor
 scripts/integrate.py    Universal harness installer
 docs/                   Architecture, ContextDrop integration, harness matrix
 ```
@@ -205,7 +205,7 @@ shadow-no-reroute, auto-routing, budgets, and ContextDrop fail-open behavior.
 - `ENCRYPTION_KEY` unset means provider secrets use a dev-only key and are
   flagged `dev_only: true`. Set a real key in production.
 - The installer backs up every file it edits and stores only whether an API key
-  was configured — never the key itself — in `~/.config/berreleye/integration.json`.
+  was configured — never the key itself — in `~/.config/zuno/integration.json`.
 
 See [SECURITY.md](SECURITY.md) and
 [apps/contextdrop/docs/THREAT_MODEL.md](apps/contextdrop/docs/THREAT_MODEL.md).

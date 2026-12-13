@@ -1,5 +1,5 @@
 // Package contextdrop integrates the ContextDrop deterministic compression
-// engine into the BerrelEye request lifecycle.
+// engine into the Zuno request lifecycle.
 //
 // The gateway talks to the loopback ContextDrop HTTP API. Compression is
 // fail-open: if the engine is unavailable, slow, or returns a result that did
@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/config"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
 )
 
 const (

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="archTitle archDesc">
-  <title id="archTitle">BerrelEye architecture</title>
+  <title id="archTitle">Zuno architecture</title>
   <desc id="archDesc">OpenAI-compatible clients call the Go gateway, which applies auth, policy, PII tokenization, caching, and capability-aware routing before calling a provider. The gateway persists telemetry to Postgres, coordinates rate limits and cache in Redis, and optionally calls the ML service. The Next.js dashboard reads the gateway through a session-authenticated API.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -14,7 +14,7 @@
   <rect x="1" y="1" width="1198" height="638" rx="16" fill="none" stroke="#e5e5e5"/>
 
   <g font-family="Inter, ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <text x="40" y="56" font-size="26" font-weight="650" fill="#0a0a0a">BerrelEye request path</text>
+    <text x="40" y="56" font-size="26" font-weight="650" fill="#0a0a0a">Zuno request path</text>
     <text x="40" y="82" font-size="14" fill="#666666">One OpenAI-compatible endpoint. Routing, security, caching, and cost accounting in the middle.</text>
 
     <!-- Client -->

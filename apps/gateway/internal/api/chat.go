@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/contextdrop"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/gateway"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/observability"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/contextdrop"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/gateway"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/observability"
 )
 
 func (s *Server) routes() {

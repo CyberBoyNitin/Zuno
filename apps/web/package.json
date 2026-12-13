@@ -1,8 +1,8 @@
 {
-  "name": "@berreleye/web",
-  "version": "1.0.0",
+  "name": "@zuno/web",
+  "version": "2.0.0",
   "private": true,
-  "description": "BerrelEye marketing site and operations dashboard",
+  "description": "Zuno marketing site and operations dashboard",
   "license": "MIT",
   "engines": {
     "node": ">=20.9"

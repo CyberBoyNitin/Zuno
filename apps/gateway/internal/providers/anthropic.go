@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 // Anthropic adapts the Messages API (anthropic-version pinned).

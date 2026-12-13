@@ -144,14 +144,14 @@ export default function OverviewPage() {
 
       {/* 1 — Net spend + savings delta stats */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1">
+        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1">
           <Stat
             label="Net spend"
             value={<CountUp value={data.total_spend} format={formatUSD} />}
             caption={`${formatInt(data.requests)} requests · ${formatInt(data.tokens)} tokens`}
           />
         </Spot>
-        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1">
+        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1">
           <Stat
             label="Est. savings"
             value={<CountUp value={data.potential_savings} format={formatUSD2} />}
@@ -161,7 +161,7 @@ export default function OverviewPage() {
             <span className="ml-2 font-mono text-[10px] uppercase tracking-wide text-ink-3">est.</span>
           </Stat>
         </Spot>
-        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1">
+        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1">
           <Stat
             label="Est. optimized spend"
             value={<CountUp value={data.estimated_optimized_spend} format={formatUSD} />}
@@ -170,7 +170,7 @@ export default function OverviewPage() {
             <span className="ml-2 font-mono text-[10px] uppercase tracking-wide text-ink-3">est.</span>
           </Stat>
         </Spot>
-        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1">
+        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1">
           <Stat
             label="Cache hit rate"
             value={<CountUp value={data.cache_hit_rate} format={formatPct} />}
@@ -294,7 +294,7 @@ export default function OverviewPage() {
       </Spot>
 
       {/* 4 — Routing decisions feed */}
-      <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2">
+      <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2">
         <SectionHead
           eyebrow="Routing"
           title="Latest routing decisions"
@@ -312,7 +312,7 @@ export default function OverviewPage() {
         ) : (
           <ul className="mt-4 divide-y divide-line-1">
             {recent.map((r, i) => (
-              <li key={r.id || r.request_id} style={{ animationDelay: `${i * 60}ms` }} className="be-rise flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
+              <li key={r.id || r.request_id} style={{ animationDelay: `${i * 60}ms` }} className="zuno-rise flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
                 <span className="font-mono text-[11px] tabular-nums text-ink-3">{formatDateTime(r.created_at)}</span>
                 <Link
                   href={`/dashboard/requests/${encodeURIComponent(r.request_id || r.id)}`}
@@ -333,7 +333,7 @@ export default function OverviewPage() {
 
       {/* 5 — Cache / security strip */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-3">
+        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-3">
           <p className="font-mono text-[11px] uppercase tracking-wide text-ink-3">Cache</p>
           <p className="mt-2 font-mono text-2xl tabular-nums tracking-tight text-ink-1">{formatPct(data.cache_hit_rate)}</p>
           <p className="mt-1 text-xs text-ink-2">
@@ -343,7 +343,7 @@ export default function OverviewPage() {
             Cache analytics →
           </Link>
         </Spot>
-        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-3">
+        <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-3">
           <p className="font-mono text-[11px] uppercase tracking-wide text-ink-3">Security</p>
           {secSummary ? (
             <>
@@ -381,7 +381,7 @@ export default function OverviewPage() {
 function Hero({ data }: { data: OverviewResponse | null }) {
   const trend = data?.spend_by_day?.map((p) => p.spend) ?? [];
   return (
-    <Spot className="rounded-lg border border-line-1 bg-card p-6 shadow-card be-rise" aria-label="Potential monthly savings">
+    <Spot className="rounded-lg border border-line-1 bg-card p-6 shadow-card zuno-rise" aria-label="Potential monthly savings">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">

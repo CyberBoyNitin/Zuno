@@ -16,7 +16,7 @@ const MODES: Mode[] = ["OFF", "SHADOW", "RECOMMEND", "AUTO"];
 const DETAIL: Record<Mode, { policy: string; outcome: string; note: string }> = {
   OFF: {
     policy: `{"optimization_mode": "OFF"}`,
-    outcome: "The requested model always answers. BerrelEye meters cost only.",
+    outcome: "The requested model always answers. Zuno meters cost only.",
     note: "Explicit model choice is never overridden.",
   },
   SHADOW: {

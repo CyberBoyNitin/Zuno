@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/auth"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/auth"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 // ---------- dashboard auth ----------
@@ -16,7 +16,7 @@ import (
 func (s *Server) setSession(w http.ResponseWriter, userID, orgID string) {
 	tok, hash, _ := auth.NewSessionToken()
 	_ = s.store.CreateSession(userID, orgID, hash, time.Now().Add(7*24*time.Hour))
-	http.SetCookie(w, &http.Cookie{Name: "berreleye_session", Value: tok, Path: "/", HttpOnly: true, Secure: s.cfg.SecureCookies, SameSite: http.SameSiteLaxMode, MaxAge: 7 * 24 * 3600})
+	http.SetCookie(w, &http.Cookie{Name: "zuno_session", Value: tok, Path: "/", HttpOnly: true, Secure: s.cfg.SecureCookies, SameSite: http.SameSiteLaxMode, MaxAge: 7 * 24 * 3600})
 }
 
 func (s *Server) audit(orgID, actor, action, meta string) {
@@ -100,10 +100,10 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
-	if c, err := r.Cookie("berreleye_session"); err == nil {
+	if c, err := r.Cookie("zuno_session"); err == nil {
 		_ = s.store.DeleteSession(sha256hex(c.Value))
 	}
-	http.SetCookie(w, &http.Cookie{Name: "berreleye_session", Value: "", Path: "/", MaxAge: -1})
+	http.SetCookie(w, &http.Cookie{Name: "zuno_session", Value: "", Path: "/", MaxAge: -1})
 	writeJSON(w, 200, map[string]any{"ok": true})
 }
 

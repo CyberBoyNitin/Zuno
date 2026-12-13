@@ -51,7 +51,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="be-range mt-1"
+        className="zuno-range mt-1"
         aria-valuetext={display}
       />
     </div>

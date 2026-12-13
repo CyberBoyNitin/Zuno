@@ -132,7 +132,7 @@ export default function KeysPage() {
         }
       />
 
-      <Spot className="rounded-lg border border-line-1 bg-card shadow-card be-rise be-rise-1" aria-label="Create key">
+      <Spot className="rounded-lg border border-line-1 bg-card shadow-card zuno-rise zuno-rise-1" aria-label="Create key">
         <header className="border-b border-line-1 p-5 pb-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-ink-1">
             <Plus size={15} aria-hidden /> Create key

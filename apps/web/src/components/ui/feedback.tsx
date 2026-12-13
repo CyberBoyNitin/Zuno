@@ -37,7 +37,7 @@ export function Badge({
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("be-shimmer rounded-md bg-hover", className)}
+      className={cn("zuno-shimmer rounded-md bg-hover", className)}
       aria-hidden
       {...props}
     />

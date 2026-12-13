@@ -153,7 +153,7 @@ export default function SecurityPage() {
 
 function CountCard({ label, value, hint }: { label: string; value: number | null | undefined; hint: string }) {
   return (
-    <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1" aria-label={label}>
+    <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1" aria-label={label}>
       <h2 className="text-xs font-medium text-ink-2">{label}</h2>
       <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tnum text-ink-1">{formatInt(value ?? 0)}</p>
       <p className="mt-1 text-xs text-ink-3">{hint}</p>

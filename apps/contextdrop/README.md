@@ -1,5 +1,5 @@
 > **Embedded component.** This directory is ContextDrop inside the combined
-> BerrelEye product. The gateway calls its loopback API automatically; the
+> Zuno product. The gateway calls its loopback API automatically; the
 > stdio MCP server remains available to every harness. Integration details are
 > in [`../../docs/CONTEXTDROP.md`](../../docs/CONTEXTDROP.md).
 

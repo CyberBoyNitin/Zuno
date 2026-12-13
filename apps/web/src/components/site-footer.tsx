@@ -39,7 +39,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="be-ping absolute inline-flex h-full w-full rounded-full bg-ink-1" />
+              <span className="zuno-ping absolute inline-flex h-full w-full rounded-full bg-ink-1" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-ink-1" />
             </span>
             OpenAI-compatible · Shadow by default
@@ -51,12 +51,12 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_repeat(3,1fr)]">
         <div>
-          <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="BerrelEye home">
+          <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="Zuno home">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-accent-ink">
-              B
+              Z
             </span>
             <span className="font-display text-sm font-semibold tracking-tight text-ink-1">
-              BerrelEye
+              Zuno
             </span>
           </Link>
           <p className="measure mt-2 max-w-xs text-[13px] leading-5 text-ink-2">
@@ -84,7 +84,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line-1">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="font-mono text-[11px] text-ink-3">© 2026 BerrelEye · AI cost gateway</p>
+          <p className="font-mono text-[11px] text-ink-3">© 2026 Zuno · AI cost gateway</p>
           <div className="flex items-center gap-4">
             <p className="font-mono text-[11px] text-ink-3">
               Example savings on this site are illustrative.

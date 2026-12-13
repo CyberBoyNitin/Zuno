@@ -81,7 +81,7 @@ export default function OnboardingPage() {
               Shadow mode active — analyzing without rerouting.
             </p>
           ) : null}
-          <ol className="grid gap-3 be-rise be-rise-1">
+          <ol className="grid gap-3 zuno-rise zuno-rise-1">
             {["Create organization — done at signup", "Add provider — /dashboard/providers", "Create gateway API key — /dashboard/keys", "Copy endpoint — " + data.endpoint, "Send first request — see curl below"].map((s, i) => {
               const done = data.progress ? [true, data.progress.has_provider, data.progress.has_key, true, data.progress.has_request][i] : i === 0;
               return (
@@ -98,7 +98,7 @@ export default function OnboardingPage() {
               );
             })}
           </ol>
-          <Spot className="rounded-lg border border-line-1 bg-card shadow-card be-rise be-rise-2" aria-label="Copy endpoint">
+          <Spot className="rounded-lg border border-line-1 bg-card shadow-card zuno-rise zuno-rise-2" aria-label="Copy endpoint">
             <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line-1 p-5 pb-3">
               <div>
                 <h2 className="text-sm font-semibold tracking-tight text-ink-1">Copy endpoint</h2>

@@ -9,7 +9,7 @@ export interface ChartCardProps extends React.HTMLAttributes<HTMLElement> {
   title: string;
   description?: string;
   action?: React.ReactNode;
-  /** Chart slot (recharts). Keep series to var(--be-chart-1..6). */
+  /** Chart slot (recharts). Keep series to var(--zuno-chart-1..6). */
   children: React.ReactNode;
   /** Table/summary alternative — every chart ships one. */
   alternative?: React.ReactNode;

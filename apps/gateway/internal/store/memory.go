@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 	"github.com/google/uuid"
 )
 

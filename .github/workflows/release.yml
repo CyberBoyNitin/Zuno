@@ -20,6 +20,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - image: contextdrop
+            context: ./apps/contextdrop
+            dockerfile: apps/contextdrop/Dockerfile
           - image: gateway
             context: .
             dockerfile: apps/gateway/Dockerfile
@@ -48,7 +51,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ steps.owner.outputs.name }}/berreleye-${{ matrix.image }}
+          images: ${{ env.REGISTRY }}/${{ steps.owner.outputs.name }}/zuno-${{ matrix.image }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -77,6 +80,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            --title "BerrelEye ${GITHUB_REF_NAME}" \
+            --title "Zuno ${GITHUB_REF_NAME}" \
             --generate-notes \
             docker-compose.release.yml env.example

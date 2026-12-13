@@ -1,6 +1,6 @@
 # Security Policy
 
-BerrelEye handles provider credentials and customer traffic metadata, so
+Zuno handles provider credentials and customer traffic metadata, so
 security reports are taken seriously.
 
 ## Reporting a vulnerability

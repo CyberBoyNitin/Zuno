@@ -6,7 +6,7 @@ rewritten, and every changed file gets a timestamped `.bak-*` copy.
 
 ```powershell
 # Detect installed harnesses and configure them
-python scripts/integrate.py --harness auto --api-key sk-berreleye-local-dev
+python scripts/integrate.py --harness auto --api-key sk-zuno-local-dev
 
 # Configure every supported harness (creates missing config dirs)
 python scripts/integrate.py --harness all --dry-run
@@ -21,16 +21,16 @@ Options:
 | --- | --- | --- |
 | `--harness` | `auto` | `auto`, `all`, or comma-separated names |
 | `--gateway-url` | `http://127.0.0.1:8080` | OpenAI-compatible base URL |
-| `--api-key` | `$BERRELEYE_API_KEY` | Gateway key for provider entries |
+| `--api-key` | `$ZUNO_API_KEY` | Gateway key for provider entries |
 | `--model` | `kc/openrouter/free` | Default gateway model id |
-| `--set-default` | off | Make BerrelEye the default model (every prompt) |
+| `--set-default` | off | Make Zuno the default model (every prompt) |
 | `--mcp-command` | auto-detected | Explicit path to `contextdrop-mcp` |
 | `--contextdrop-url` | `http://127.0.0.1:8787` | Recorded in installer state |
 | `--no-instructions` | off | Skip agent policy files |
 | `--dry-run` | off | Print actions without writing |
 | `--json` | off | JSON report on stdout |
 
-State is written to `~/.config/berreleye/integration.json`. It records URLs,
+State is written to `~/.config/zuno/integration.json`. It records URLs,
 the MCP command, which harnesses were configured, and whether an API key was
 provided. It never stores the key itself.
 
@@ -38,11 +38,11 @@ provided. It never stores the key itself.
 
 | Name | Provider entry | MCP entry | Policy file |
 | --- | --- | --- | --- |
-| `opencode` | `provider.berreleye` in `opencode.jsonc` | `mcp.servers.contextdrop` | `~/.config/opencode/AGENTS.md` |
-| `codex` | `[model_providers.berreleye]` | `[mcp_servers.contextdrop]` | `~/.codex/AGENTS.md` |
+| `opencode` | `provider.zuno` in `opencode.jsonc` | `mcp.servers.contextdrop` | `~/.config/opencode/AGENTS.md` |
+| `codex` | `[model_providers.zuno]` | `[mcp_servers.contextdrop]` | `~/.codex/AGENTS.md` |
 | `claude-code` | — | `~/.claude.json` → `mcpServers` | `~/.claude/CLAUDE.md` |
 | `claude-desktop` | — | `claude_desktop_config.json` | server instructions |
-| `cursor` | manual | `~/.cursor/mcp.json` | `~/.cursor/rules/berreleye-contextdrop.mdc` |
+| `cursor` | manual | `~/.cursor/mcp.json` | `~/.cursor/rules/zuno-contextdrop.mdc` |
 | `gemini` | — | `~/.gemini/settings.json` | `~/.gemini/GEMINI.md` |
 | `windsurf` | manual | `~/.codeium/windsurf/mcp_config.json` | see note |
 
@@ -54,8 +54,8 @@ The provider uses `@ai-sdk/openai-compatible` with
 default, add `"model": "omniroute/auto/coding:free"`-style selection pointing at
 the new provider, or choose it in the model picker.
 
-Add `--set-default` to set `"model": "berreleye/kc/openrouter/free"` (and the
-same `small_model`), so every prompt and token passes through BerrelEye. Use
+Add `--set-default` to set `"model": "zuno/kc/openrouter/free"` (and the
+same `small_model`), so every prompt and token passes through Zuno. Use
 `--model <id>` to choose another registered gateway model. The chosen model is
 forwarded to the OpenAI-compatible upstream in `OPENAI_COMPAT_BASE_URL`; if
 that points at OmniRoute, OmniRoute must be running.
@@ -68,10 +68,10 @@ With Code Mode enabled, tool names are `tools.contextdrop.*`; otherwise
 The installer appends two TOML tables:
 
 ```toml
-[model_providers.berreleye]
-name = "BerrelEye + ContextDrop"
+[model_providers.zuno]
+name = "Zuno + ContextDrop"
 base_url = "http://127.0.0.1:8080/v1"
-env_key = "BERRELEYE_API_KEY"
+env_key = "ZUNO_API_KEY"
 requires_openai_auth = false
 wire_api = "chat"
 
@@ -80,8 +80,8 @@ command = "C:\\...\\contextdrop-mcp.exe"
 args = []
 ```
 
-Set `model_provider = "berreleye"` in `~/.codex/config.toml` and export
-`BERRELEYE_API_KEY`. Use `wire_api = "chat"` because the gateway implements
+Set `model_provider = "zuno"` in `~/.codex/config.toml` and export
+`ZUNO_API_KEY`. Use `wire_api = "chat"` because the gateway implements
 `/v1/chat/completions`, not the Responses API.
 
 ### Cursor
@@ -97,7 +97,7 @@ reliably from a script.
 These clients use Anthropic Messages or Gemini APIs, not OpenAI
 `/v1/chat/completions`. The installer gives them ContextDrop MCP and the usage
 policy, but does not redirect their model traffic. Keep their native provider
-until BerrelEye gains a matching ingress. The policy file explains that
+until Zuno gains a matching ingress. The policy file explains that
 automatic compression only applies when traffic goes through `/v1`.
 
 ### Windsurf
@@ -108,14 +108,14 @@ OpenAI-compatible base URL to `http://127.0.0.1:8080/v1` in its model settings.
 ## Verifying
 
 ```powershell
-python scripts/berreleye.py doctor
+python scripts/zuno.py doctor
 python scripts/integrate.py --harness auto --json
 ```
 
 A healthy setup shows:
 
 - `gateway health` and `contextdrop health` = ok
-- `contextdrop-server`, `contextdrop-mcp`, `berreleye-gateway` binaries present
+- `contextdrop-server`, `contextdrop-mcp`, `zuno-gateway` binaries present
 - `harness install` lists the configured harnesses
 
 Then restart the harness and check its MCP status view. In OpenCode, run
