@@ -54,6 +54,13 @@ docker compose up --build
 The Compose stack publishes ContextDrop on loopback only. The API is
 unauthenticated, so never expose it to an untrusted network.
 
+### Upgrading from v1
+
+Zuno 2.0 uses `ZUNO_*` environment variables, a `zuno` Postgres role/database,
+and a `zuno_session` cookie. Start with a fresh Postgres volume, or create the
+`zuno` role/database in an existing volume before starting the new stack.
+Re-run the harness installer to add Zuno entries.
+
 ### First request
 
 ```bash

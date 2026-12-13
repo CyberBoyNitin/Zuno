@@ -7,7 +7,8 @@
 - Breaking: use `ZUNO_*` environment variables, the
   `github.com/CyberBoyNitin/Zuno/apps/gateway` module path,
   `ghcr.io/.../zuno-*` images, the `zuno` Postgres database/user, and the
-  `zuno_session` browser cookie.
+  `zuno_session` browser cookie. Existing Compose data volumes need the `zuno`
+  role/database or a fresh volume.
 - The release workflow now publishes the embedded ContextDrop image as
   `zuno-contextdrop` alongside the gateway, ML service, and web images.
 
