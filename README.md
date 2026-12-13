@@ -27,7 +27,7 @@ per-request fee.
 
 ### Local launcher (recommended)
 
-Requires Python 3.9+, Go 1.22+, Rust 1.85+, and Node 18+.
+Requires Python 3.9+, Go 1.26+, Rust 1.85+, and Node 20.9+.
 
 ```powershell
 python scripts/zuno.py up --with-web
