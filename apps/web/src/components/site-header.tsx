@@ -21,12 +21,12 @@ export function SiteHeader() {
     <div className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
       <header className="mx-auto max-w-6xl rounded-xl border border-line-1 bg-overlay/85 shadow-pop backdrop-blur-md">
         <div className="flex h-16 items-center justify-between gap-3 py-2 pl-3 pr-2 sm:h-[72px] sm:pl-4 sm:pr-3">
-          <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="BerrelEye home">
+          <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="Zuno home">
             <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-accent-ink">
-              B
+              Z
             </span>
             <span className="font-display text-sm font-semibold tracking-tight text-ink-1">
-              BerrelEye
+              Zuno
             </span>
             <span className="hidden rounded-full border border-line-1 bg-raise px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink-3 lg:inline">
               AI cost gateway
@@ -73,7 +73,7 @@ export function SiteHeader() {
           </div>
         </div>
         {open ? (
-          <nav className="be-fade-in border-t border-line-1 px-2 py-2 md:hidden" aria-label="Mobile">
+          <nav className="zuno-fade-in border-t border-line-1 px-2 py-2 md:hidden" aria-label="Mobile">
             {links.map((l) => (
               <Link
                 key={l.href}

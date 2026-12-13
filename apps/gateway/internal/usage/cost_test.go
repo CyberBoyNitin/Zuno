@@ -3,7 +3,7 @@ package usage
 import (
 	"testing"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 func TestCostFormula(t *testing.T) {

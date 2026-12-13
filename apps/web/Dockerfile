@@ -1,4 +1,4 @@
-# BerrelEye web dashboard — Next.js 16 on Node 24, port 3000.
+# Zuno web dashboard — Next.js 16 on Node 24, port 3000.
 # Dashboard auth: the browser calls the Go gateway at NEXT_PUBLIC_API_URL
 # with credentials:include; the gateway sets and reads the session cookie.
 

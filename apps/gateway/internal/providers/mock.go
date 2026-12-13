@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 // Mock is a deterministic development provider. It never fabricates

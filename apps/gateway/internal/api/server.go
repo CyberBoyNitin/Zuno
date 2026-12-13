@@ -9,15 +9,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/auth"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/cache"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/config"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/contextdrop"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/gateway"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/health"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/observability"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/ratelimit"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/store"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/auth"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/cache"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/contextdrop"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/gateway"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/health"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/observability"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/ratelimit"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/store"
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 )
@@ -117,7 +117,7 @@ func writeErr(w http.ResponseWriter, r *http.Request, code int, typ, msg string)
 
 // sessionAuth resolves the dashboard user from the session cookie.
 func (s *Server) sessionAuth(r *http.Request) (userID, orgID string, ok bool) {
-	c, err := r.Cookie("berreleye_session")
+	c, err := r.Cookie("zuno_session")
 	if err != nil {
 		return "", "", false
 	}

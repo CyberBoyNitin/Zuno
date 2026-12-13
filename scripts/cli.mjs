@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// BerrelEye CLI: login, keys, logs, test. No limitations — real gateway calls.
+// Zuno CLI: login, keys, logs, test. No limitations — real gateway calls.
 // Usage:
 //   node scripts/cli.mjs login --base http://localhost:8080 --email a@x.dev --password secret --org "Acme"
 //   node scripts/cli.mjs keys --base ... --email ... --password ... [--name prod]
@@ -14,7 +14,7 @@ for (let i = 1; i < args.length; i += 2) {
   if (!k?.startsWith("--")) continue;
   opt[k.slice(2)] = v;
 }
-const base = (opt.base || process.env.BERRELEYE_BASE || "http://localhost:8080").replace(/\/$/, "");
+const base = (opt.base || process.env.ZUNO_BASE || "http://localhost:8080").replace(/\/$/, "");
 let cookies = "";
 async function call(path, { method = "GET", body } = {}) {
   const r = await fetch(base + path, {
@@ -53,7 +53,7 @@ if (cmd === "login") {
   const { status, json } = await call(`/api/requests?limit=${limit}&offset=0`);
   console.log(status, JSON.stringify(json, null, 2));
 } else if (cmd === "test") {
-  const key = opt.key || process.env.BERRELEYE_KEY;
+  const key = opt.key || process.env.ZUNO_KEY;
   if (!key) { console.error("need --key"); process.exit(1); }
   const r = await fetch(base + "/v1/chat/completions", {
     method: "POST",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combined BerrelEye + ContextDrop launcher.
+"""Combined Zuno + ContextDrop launcher.
 
 Commands:
   up       build if needed, start ContextDrop and the gateway
@@ -35,8 +35,8 @@ IS_WINDOWS = os.name == "nt"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RUN_DIR = REPO_ROOT / ".run"
 BIN_DIR = REPO_ROOT / "bin"
-STATE_FILE = Path.home() / ".config" / "berreleye" / "integration.json"
-DEV_KEY = "sk-berreleye-local-dev"
+STATE_FILE = Path.home() / ".config" / "zuno" / "integration.json"
+DEV_KEY = "sk-zuno-local-dev"
 EXE = ".exe" if IS_WINDOWS else ""
 
 
@@ -185,7 +185,7 @@ def build_contextdrop(force: bool = False) -> Path:
 
 
 def build_gateway(force: bool = False) -> Path:
-    target = BIN_DIR / exe("berreleye-gateway")
+    target = BIN_DIR / exe("zuno-gateway")
     if target.exists() and not force:
         return target
     if not shutil.which("go"):
@@ -232,8 +232,8 @@ def env_for_gateway(port: int, cd_port: int) -> dict[str, str]:
             "SEED_DEMO": env.get("SEED_DEMO", "true"),
         }
     )
-    if env.get("SEED_DEMO", "").lower() in ("1", "true", "yes", "on") and not env.get("BERRELEYE_DEV_KEY"):
-        env["BERRELEYE_DEV_KEY"] = DEV_KEY
+    if env.get("SEED_DEMO", "").lower() in ("1", "true", "yes", "on") and not env.get("ZUNO_DEV_KEY"):
+        env["ZUNO_DEV_KEY"] = DEV_KEY
     # Keep the OmniRoute secret in the process environment instead of .env.
     compat_url = env.get("OPENAI_COMPAT_BASE_URL", "")
     if compat_url and not env.get("OPENAI_COMPAT_API_KEY"):
@@ -248,7 +248,7 @@ def cmd_up(args: argparse.Namespace) -> int:
     )
     if not cd_bin.exists():
         cd_bin = build_contextdrop()
-    gw_bin = build_gateway(force=args.build) if args.build else (BIN_DIR / exe("berreleye-gateway"))
+    gw_bin = build_gateway(force=args.build) if args.build else (BIN_DIR / exe("zuno-gateway"))
     if not gw_bin.exists():
         gw_bin = build_gateway()
 
@@ -307,9 +307,9 @@ def cmd_up(args: argparse.Namespace) -> int:
             web_env["NEXT_PUBLIC_CONTEXTDROP_URL"] = f"http://127.0.0.1:{args.contextdrop_port}"
             start("web", [npm, "run", "dev"], REPO_ROOT / "apps" / "web", web_env)
 
-    api_key = os.environ.get("BERRELEYE_DEV_KEY") or DEV_KEY
+    api_key = os.environ.get("ZUNO_DEV_KEY") or DEV_KEY
     log("")
-    log("BerrelEye + ContextDrop is up")
+    log("Zuno + ContextDrop is up")
     log(f"  gateway     {gateway_url}")
     log(f"  contextdrop http://127.0.0.1:{args.contextdrop_port}")
     log(f"  local key   {api_key}")
@@ -362,10 +362,10 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
 
     cd = REPO_ROOT / "apps" / "contextdrop" / "target" / "release" / exe("contextdrop-server")
     mcp = REPO_ROOT / "apps" / "contextdrop" / "target" / "release" / exe("contextdrop-mcp")
-    gw = BIN_DIR / exe("berreleye-gateway")
+    gw = BIN_DIR / exe("zuno-gateway")
     check("contextdrop-server", cd.exists(), str(cd))
     check("contextdrop-mcp", mcp.exists(), str(mcp))
-    check("berreleye-gateway", gw.exists(), str(gw))
+    check("zuno-gateway", gw.exists(), str(gw))
 
     engine = http_json("http://127.0.0.1:8787/api/health")
     gateway = http_json("http://127.0.0.1:8080/health")
@@ -410,7 +410,7 @@ def cmd_install(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="BerrelEye + ContextDrop launcher")
+    parser = argparse.ArgumentParser(description="Zuno + ContextDrop launcher")
     sub = parser.add_subparsers(dest="command", required=True)
 
     up = sub.add_parser("up", help="build if needed and start both services")

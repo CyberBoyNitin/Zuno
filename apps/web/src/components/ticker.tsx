@@ -17,9 +17,9 @@ export function Ticker() {
   return (
     <div
       aria-hidden="true"
-      className="be-ticker-mask overflow-hidden border-b border-line-1 bg-raise py-2.5"
+      className="zuno-ticker-mask overflow-hidden border-b border-line-1 bg-raise py-2.5"
     >
-      <div className="be-marquee flex w-max items-center gap-8 pr-8">
+      <div className="zuno-marquee flex w-max items-center gap-8 pr-8">
         {[0, 1].map((half) => (
           <div key={half} className="flex items-center gap-8">
             {row.map((w, i) => (

@@ -48,9 +48,9 @@ export function Sparkline({
       aria-label={label}
       className="overflow-visible"
     >
-      <path d={area} fill="var(--be-accent-wash)" stroke="none" />
-      <path d={line} fill="none" stroke="var(--be-ink-1)" strokeWidth={1.5} strokeLinecap="round" />
-      <circle cx={last[0]} cy={last[1]} r={2.5} fill="var(--be-ink-1)" />
+      <path d={area} fill="var(--zuno-accent-wash)" stroke="none" />
+      <path d={line} fill="none" stroke="var(--zuno-ink-1)" strokeWidth={1.5} strokeLinecap="round" />
+      <circle cx={last[0]} cy={last[1]} r={2.5} fill="var(--zuno-ink-1)" />
     </svg>
   );
 }

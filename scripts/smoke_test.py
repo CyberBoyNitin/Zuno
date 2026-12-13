@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end smoke test for the combined BerrelEye + ContextDrop stack."""
+"""End-to-end smoke test for the combined Zuno + ContextDrop stack."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--gateway-url", default="http://127.0.0.1:8080")
     p.add_argument("--contextdrop-url", default="http://127.0.0.1:8787")
-    p.add_argument("--api-key", default="sk-berreleye-local-dev")
+    p.add_argument("--api-key", default="sk-zuno-local-dev")
     args = p.parse_args()
 
     checks: list[tuple[str, bool, str]] = []
@@ -88,7 +88,7 @@ def main() -> int:
         opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
         _, _, _ = request_json(
             args.gateway_url + "/api/auth/login",
-            {"email": "demo@berreleye.dev", "password": "demo1234!"},
+            {"email": "demo@zuno.dev", "password": "demo1234!"},
             {"Content-Type": "application/json"},
             opener,
         )

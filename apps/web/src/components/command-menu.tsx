@@ -1,6 +1,6 @@
 /* CommandMenu — flagship ⌘K quick navigation for the dashboard.
  * Client-only, SSR-safe (renders nothing until mounted). Keyboard-first:
- * ↑↓ move, Enter visits, Esc closes. Origin-aware pop (be-pop).
+ * ↑↓ move, Enter visits, Esc closes. Origin-aware pop (zuno-pop).
  */
 "use client";
 
@@ -187,7 +187,7 @@ function CommandMenu({ onClose }: { onClose: () => void }) {
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-black/50"
       />
-      <div className="be-pop relative w-full max-w-lg overflow-hidden rounded-xl border border-line-1 bg-overlay shadow-pop">
+      <div className="zuno-pop relative w-full max-w-lg overflow-hidden rounded-xl border border-line-1 bg-overlay shadow-pop">
         <div className="flex items-center gap-2 border-b border-line-1 px-4">
           <Command size={16} aria-hidden="true" className="shrink-0 text-ink-3" />
           <label htmlFor="command-menu-input" className="sr-only">

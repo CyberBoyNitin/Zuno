@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 func testServer(t *testing.T, handler http.HandlerFunc) *httptest.Server {

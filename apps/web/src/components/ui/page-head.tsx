@@ -32,7 +32,7 @@ export function PageHead({
   return (
     <div
       className={cn(
-        "be-rise flex flex-wrap items-end justify-between gap-x-6 gap-y-4",
+        "zuno-rise flex flex-wrap items-end justify-between gap-x-6 gap-y-4",
         className
       )}
       {...props}

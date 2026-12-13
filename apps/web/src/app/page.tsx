@@ -26,9 +26,9 @@ import { Tilt } from "@/components/tilt";
 import { WebGLBackground } from "@/components/webgl-background";
 
 export const metadata: Metadata = {
-  title: "BerrelEye — Mission Control for AI Spend",
+  title: "Zuno — Mission Control for AI Spend",
   description:
-    "Point OpenAI-compatible traffic at BerrelEye. Every request priced, every routing decision recorded.",
+    "Point OpenAI-compatible traffic at Zuno. Every request priced, every routing decision recorded.",
 };
 
 const POLICY_CURL = `curl -X PUT http://localhost:8080/api/settings \\
@@ -38,7 +38,7 @@ const POLICY_CURL = `curl -X PUT http://localhost:8080/api/settings \\
 function LiveDot() {
   return (
     <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-      <span className="be-ping absolute inline-flex h-full w-full rounded-full bg-ink-1" />
+      <span className="zuno-ping absolute inline-flex h-full w-full rounded-full bg-ink-1" />
       <span className="relative inline-flex h-2 w-2 rounded-full bg-ink-1" />
     </span>
   );
@@ -58,7 +58,7 @@ const FEATURES = [
   {
     n: "01",
     title: "Routing you can inspect",
-    body: "Start in SHADOW: traffic keeps its model while BerrelEye records what a cheaper route would have done. Switch modes per organization when the rows convince you.",
+    body: "Start in SHADOW: traffic keeps its model while Zuno records what a cheaper route would have done. Switch modes per organization when the rows convince you.",
     code: POLICY_CURL,
     span: "md:col-span-4",
   },
@@ -89,12 +89,12 @@ export default function LandingPage() {
       <SiteHeader />
       <main id="main">
         {/* 01 — Hero */}
-        <section aria-labelledby="hero-heading" className="be-grain relative overflow-x-clip border-b border-line-1">
+        <section aria-labelledby="hero-heading" className="zuno-grain relative overflow-x-clip border-b border-line-1">
           <WebGLBackground variant="paper" themed />
-          <div aria-hidden="true" className="be-beam pointer-events-none absolute inset-y-0 left-0 w-[40vw]" />
+          <div aria-hidden="true" className="zuno-beam pointer-events-none absolute inset-y-0 left-0 w-[40vw]" />
           <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-28 sm:px-6 sm:pt-32 lg:pb-20 lg:pt-40">
             <div className="mx-auto max-w-4xl text-center">
-              <div className="be-rise">
+              <div className="zuno-rise">
                 <p className="inline-flex items-center gap-2 rounded-full border border-line-1 bg-raise px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-ink-2">
                   <LiveDot />
                   01 · OpenAI-compatible gateway
@@ -105,9 +105,9 @@ export default function LandingPage() {
                 text="Every request priced. Every saving proven."
                 className="text-balance mt-6 font-display text-6xl font-semibold leading-[0.95] tracking-tighter md:text-8xl"
               />
-              <div className="be-rise be-rise-2">
+              <div className="zuno-rise zuno-rise-2">
                 <p className="measure mx-auto mt-5 max-w-xl text-base leading-7 text-ink-2">
-                  Point OpenAI-compatible traffic at BerrelEye. We record cost, route cheaper, and show proof.
+                  Point OpenAI-compatible traffic at Zuno. We record cost, route cheaper, and show proof.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                   <Magnetic>
@@ -143,7 +143,7 @@ export default function LandingPage() {
 
         {/* 02 — Live console */}
         <section id="console" aria-labelledby="console-heading" className="relative overflow-hidden border-b border-line-1">
-          <div aria-hidden="true" className="be-grid-pan absolute inset-0 opacity-70" />
+          <div aria-hidden="true" className="zuno-grid-pan absolute inset-0 opacity-70" />
           <div className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 lg:py-20">
             <ScrollReveal>
               <Eyebrow index="02">Try it live</Eyebrow>
@@ -162,7 +162,7 @@ export default function LandingPage() {
 
         {/* 03 — Routing modes */}
         <section id="modes" aria-labelledby="modes-heading" className="relative overflow-hidden border-b border-line-1 bg-raise/60">
-          <div aria-hidden="true" className="be-beam pointer-events-none absolute inset-y-0 left-0 w-[40vw]" />
+          <div aria-hidden="true" className="zuno-beam pointer-events-none absolute inset-y-0 left-0 w-[40vw]" />
           <div className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 lg:py-20">
             <ScrollReveal>
               <Eyebrow index="03">Routing modes</Eyebrow>
@@ -181,7 +181,7 @@ export default function LandingPage() {
 
         {/* 04 — Proof ledger */}
         <section id="proof" aria-labelledby="proof-heading" className="relative overflow-hidden border-b border-line-1">
-          <div aria-hidden="true" className="be-scan pointer-events-none absolute inset-x-0 top-0 h-32" />
+          <div aria-hidden="true" className="zuno-scan pointer-events-none absolute inset-x-0 top-0 h-32" />
           <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
             <ScrollReveal>
               <Eyebrow index="04">How it proves it</Eyebrow>
@@ -212,7 +212,7 @@ export default function LandingPage() {
 
         {/* 05 — Features */}
         <section id="features" aria-labelledby="features-heading" className="relative overflow-hidden border-b border-line-1">
-          <div aria-hidden="true" style={{ animationDelay: "-5s" }} className="be-beam pointer-events-none absolute inset-y-0 right-0 w-[36vw]" />
+          <div aria-hidden="true" style={{ animationDelay: "-5s" }} className="zuno-beam pointer-events-none absolute inset-y-0 right-0 w-[36vw]" />
           <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
             <ScrollReveal>
               <Eyebrow index="05">What it does</Eyebrow>
@@ -270,7 +270,7 @@ export default function LandingPage() {
 
         {/* 06 — Estimate */}
         <section id="estimate" aria-labelledby="estimate-heading" className="relative overflow-hidden border-b border-line-1">
-          <div aria-hidden="true" style={{ animationDuration: "38s" }} className="be-grid-pan absolute inset-0 opacity-50" />
+          <div aria-hidden="true" style={{ animationDuration: "38s" }} className="zuno-grid-pan absolute inset-0 opacity-50" />
           <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
             <ScrollReveal>
               <Eyebrow index="06">Estimate</Eyebrow>
@@ -289,7 +289,7 @@ export default function LandingPage() {
 
         {/* 07 — Integration */}
         <section id="integrate" aria-labelledby="integrate-heading" className="relative overflow-hidden border-b border-line-1 bg-raise/60">
-          <div aria-hidden="true" style={{ animationDelay: "-7s" }} className="be-beam pointer-events-none absolute inset-y-0 right-0 w-[30vw]" />
+          <div aria-hidden="true" style={{ animationDelay: "-7s" }} className="zuno-beam pointer-events-none absolute inset-y-0 right-0 w-[30vw]" />
           <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -315,7 +315,7 @@ export default function LandingPage() {
 
         {/* 08 — FAQ */}
         <section id="faq" aria-labelledby="faq-heading" className="relative overflow-hidden border-b border-line-1">
-          <div aria-hidden="true" style={{ animationDuration: "19s" }} className="be-scan pointer-events-none absolute inset-x-0 top-0 h-32" />
+          <div aria-hidden="true" style={{ animationDuration: "19s" }} className="zuno-scan pointer-events-none absolute inset-x-0 top-0 h-32" />
           <div className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 lg:py-20">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -340,7 +340,7 @@ export default function LandingPage() {
         <section aria-labelledby="cta-heading" className="overflow-x-clip">
           <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6 lg:pt-24">
             <ScrollReveal>
-              <div className="be-grain relative overflow-hidden rounded-3xl border border-line-1 bg-[#0A0A0A] px-6 py-14 text-[#FAFAFA] shadow-pop sm:px-10 lg:px-16 lg:py-20">
+              <div className="zuno-grain relative overflow-hidden rounded-3xl border border-line-1 bg-[#0A0A0A] px-6 py-14 text-[#FAFAFA] shadow-pop sm:px-10 lg:px-16 lg:py-20">
                 <WebGLBackground variant="ink" />
                 <div className="relative">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-60">
@@ -368,11 +368,11 @@ export default function LandingPage() {
             </ScrollReveal>
           </div>
           <div aria-hidden="true" className="relative select-none px-2">
-            <p className="wordmark whitespace-nowrap text-center font-display text-[19vw] font-bold leading-[0.85] tracking-tighter">
-              BERRELEYE
+            <p className="wordmark whitespace-nowrap text-center font-display text-[28vw] font-bold leading-[0.85] tracking-tighter">
+              ZUNO
             </p>
-            <p aria-hidden="true" className="wordmark-sheen absolute inset-0 whitespace-nowrap px-2 text-center font-display text-[19vw] font-bold leading-[0.85] tracking-tighter">
-              BERRELEYE
+            <p aria-hidden="true" className="wordmark-sheen absolute inset-0 whitespace-nowrap px-2 text-center font-display text-[28vw] font-bold leading-[0.85] tracking-tighter">
+              ZUNO
             </p>
           </div>
         </section>

@@ -3,7 +3,7 @@ package store
 import (
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
 )
 
 // Store is the durable persistence abstraction. Postgres is the

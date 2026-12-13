@@ -59,7 +59,7 @@ export default function SavingsPage() {
       {!loading && error ? <ErrorState message={error} onRetry={load} /> : null}
       {!loading && !error && data ? (
         <>
-          <Spot className="rounded-lg border border-line-1 bg-card p-6 shadow-card be-rise be-rise-1" aria-label="Potential monthly savings estimate">
+          <Spot className="rounded-lg border border-line-1 bg-card p-6 shadow-card zuno-rise zuno-rise-1" aria-label="Potential monthly savings estimate">
             <p className="font-mono text-[11px] uppercase tracking-wide text-ink-3">Potential monthly savings (estimate)</p>
             <p className="mt-1 font-mono text-4xl font-semibold tabular-nums tracking-tight text-accent">
               <CountUp value={data.potential_savings} format={formatUSD2} />
@@ -67,14 +67,14 @@ export default function SavingsPage() {
             <p className="mt-1 text-[13px] text-ink-2">Measured {formatUSD2(data.total_spend)} vs. estimated optimized {formatUSD2(data.estimated_optimized_spend)} ({formatPct(data.savings_pct)}).</p>
           </Spot>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2">
               <Stat
                 label="Current spend"
                 value={<CountUp value={data.total_spend} format={formatUSD} />}
                 caption="Measured provider cost"
               />
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2">
               <Stat
                 label="Optimized spend (est.)"
                 value={<CountUp value={data.estimated_optimized_spend} format={formatUSD} />}
@@ -83,7 +83,7 @@ export default function SavingsPage() {
                 <span className="ml-2 font-mono text-[10px] uppercase tracking-wide text-ink-3">est.</span>
               </Stat>
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2">
               <Stat
                 label="Actual saved (cache)"
                 value={<CountUp value={data.estimated_actual_savings ?? 0} format={formatUSD} />}
@@ -122,7 +122,7 @@ export default function SavingsPage() {
               <p className="text-[13px] text-ink-2">No breakdown yet — send traffic in SHADOW mode first.</p>
             )}
           </ChartCard>
-          <Spot className="rounded-lg border border-line-1 bg-raise p-5 be-rise be-rise-3" aria-label="Savings methodology">
+          <Spot className="rounded-lg border border-line-1 bg-raise p-5 zuno-rise zuno-rise-3" aria-label="Savings methodology">
             <h2 className="text-sm font-semibold tracking-tight text-ink-1">Methodology</h2>
             <p className="measure mt-1 text-[13px] leading-5 text-ink-2">
               Savings is the measured spend minus the estimated cost of cheaper capable routes for the same

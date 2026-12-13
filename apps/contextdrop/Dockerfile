@@ -1,4 +1,4 @@
-# ContextDrop engine for the combined BerrelEye stack.
+# ContextDrop engine for the combined Zuno stack.
 # Build context: apps/contextdrop
 FROM rust:1.85-bookworm AS build
 WORKDIR /src

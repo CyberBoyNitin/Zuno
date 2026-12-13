@@ -65,17 +65,17 @@ export default function CachePage() {
       {!loading && !error && data ? (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-1" aria-label="Cache requests">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-1" aria-label="Cache requests">
               <h2 className="text-xs font-medium text-ink-2">Requests</h2>
               <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tnum text-ink-1">{formatInt(data.requests)}</p>
               <p className="mt-1 font-mono text-[11px] tnum text-ink-3">{formatInt(data.hits)} hits · {formatInt(data.misses)} misses</p>
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-2" aria-label="Cache hit rate">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-2" aria-label="Cache hit rate">
               <h2 className="text-xs font-medium text-ink-2">Hit rate</h2>
               <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tnum text-accent">{formatPct(data.hit_rate)}</p>
               <p className="mt-1 font-mono text-[11px] tnum text-ink-3">{formatInt(data.hits)} hits · {formatInt(data.misses)} misses</p>
             </Spot>
-            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card be-rise be-rise-3" aria-label="Cache safety">
+            <Spot className="rounded-lg border border-line-1 bg-card p-5 shadow-card zuno-rise zuno-rise-3" aria-label="Cache safety">
               <h2 className="text-xs font-medium text-ink-2">Safety</h2>
               <p className="mt-2 text-[13px] leading-5 text-ink-2 measure">Tool calls, transactions and no-store requests are never cached. Semantic requires opt-in + threshold.</p>
             </Spot>

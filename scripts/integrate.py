@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the BerrelEye + ContextDrop integration into local agent harnesses.
+"""Install the Zuno + ContextDrop integration into local agent harnesses.
 
 The installer is idempotent. It backs up every file it changes and only
 touches its own named entries or managed Markdown blocks.
@@ -33,18 +33,18 @@ HOME = Path.home()
 IS_WINDOWS = os.name == "nt"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MCP_NAME = "contextdrop"
-PROVIDER_NAME = "berreleye"
-STATE_DIR = HOME / ".config" / "berreleye"
+PROVIDER_NAME = "zuno"
+STATE_DIR = HOME / ".config" / "zuno"
 STATE_FILE = STATE_DIR / "integration.json"
 
-MARKER_START = "<!-- berreleye-contextdrop:start -->"
-MARKER_END = "<!-- berreleye-contextdrop:end -->"
+MARKER_START = "<!-- zuno-contextdrop:start -->"
+MARKER_END = "<!-- zuno-contextdrop:end -->"
 
-INSTRUCTIONS = """## Context and cost policy (BerrelEye + ContextDrop)
+INSTRUCTIONS = """## Context and cost policy (Zuno + ContextDrop)
 
 This machine has two complementary tools:
 
-- **BerrelEye** is an OpenAI-compatible cost gateway. When this harness routes
+- **Zuno** is an OpenAI-compatible cost gateway. When this harness routes
   model traffic through its `/v1` endpoint, large tool output is compressed
   automatically by ContextDrop before forwarding.
 - **ContextDrop** is also installed as an MCP server, so you can compress a log
@@ -150,7 +150,7 @@ def write_jsonc(path: Path, doc: dict[str, Any], had_comments: bool, dry_run: bo
     body = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
     if had_comments:
         body = (
-            "// Normalized by the BerrelEye integration installer. "
+            "// Normalized by the Zuno integration installer. "
             "A timestamped backup was saved next to this file.\n" + body
         )
     atomic_write(path, body, dry_run)
@@ -233,7 +233,7 @@ HARNESS_PATHS: dict[str, dict[str, Path]] = {
     "claude-desktop": {"config": claude_desktop_config()},
     "cursor": {
         "config": HOME / ".cursor" / "mcp.json",
-        "rules": HOME / ".cursor" / "rules" / "berreleye-contextdrop.mdc",
+        "rules": HOME / ".cursor" / "rules" / "zuno-contextdrop.mdc",
     },
     "gemini": {
         "config": HOME / ".gemini" / "settings.json",
@@ -294,14 +294,14 @@ def install_opencode(args: argparse.Namespace, mcp: str) -> list[str]:
 
     provider = doc.setdefault("provider", {}).setdefault(PROVIDER_NAME, {})
     provider["npm"] = provider.get("npm") or "@ai-sdk/openai-compatible"
-    provider["name"] = "BerrelEye + ContextDrop"
+    provider["name"] = "Zuno + ContextDrop"
     base_url = args.gateway_url.rstrip("/") + "/v1"
     # OpenCode accepts baseURL at the provider level (as in its own configs)
     # and AI SDK accepts it in options; set both so either schema works.
     provider["baseURL"] = base_url
     options = provider.setdefault("options", {})
     options["baseURL"] = base_url
-    options["apiKey"] = args.api_key or "YOUR_BERRELEYE_KEY"
+    options["apiKey"] = args.api_key or "YOUR_ZUNO_KEY"
     models = provider.setdefault("models", {})
     for model, label in {
         "kc/openrouter/free": "Free OpenRouter model (all prompts)",
@@ -346,9 +346,9 @@ def install_codex(args: argparse.Namespace, mcp: str) -> list[str]:
         f"model_providers.{PROVIDER_NAME}",
         "\n".join(
             [
-                f"name = {toml_string('BerrelEye + ContextDrop')}",
+                f"name = {toml_string('Zuno + ContextDrop')}",
                 f"base_url = {toml_string(args.gateway_url.rstrip('/') + '/v1')}",
-                f"env_key = {toml_string('BERRELEYE_API_KEY')}",
+                f"env_key = {toml_string('ZUNO_API_KEY')}",
                 "requires_openai_auth = false",
                 f"wire_api = {toml_string('chat')}",
             ]
@@ -376,10 +376,10 @@ def install_codex(args: argparse.Namespace, mcp: str) -> list[str]:
         if saved:
             actions.append(f"backup {saved}")
     if args.set_default:
-        actions.append(f"default: model_provider=berreleye, model={args.model}")
+        actions.append(f"default: model_provider=zuno, model={args.model}")
     else:
-        actions.append("set model_provider = \"berreleye\" in config.toml to make it the default")
-    actions.append("export BERRELEYE_API_KEY to your gateway key")
+        actions.append("set model_provider = \"zuno\" in config.toml to make it the default")
+    actions.append("export ZUNO_API_KEY to your gateway key")
     return actions
 
 
@@ -399,7 +399,7 @@ def install_json_mcp(harness: str, args: argparse.Namespace, mcp: str) -> list[s
         rules = HARNESS_PATHS["cursor"]["rules"]
         body = (
             "---\n"
-            "description: BerrelEye + ContextDrop context policy\n"
+            "description: Zuno + ContextDrop context policy\n"
             "alwaysApply: true\n"
             "---\n\n" + INSTRUCTIONS.strip() + "\n"
         )
@@ -418,11 +418,11 @@ def install_json_mcp(harness: str, args: argparse.Namespace, mcp: str) -> list[s
 
 
 PROVIDER_NOTES = {
-    "claude-code": "Claude Code speaks the Anthropic Messages API; BerrelEye currently exposes OpenAI-compatible /v1/chat/completions. ContextDrop MCP is installed, but keep Claude's native provider until an Anthropic-compatible ingress lands.",
-    "claude-desktop": "Claude Desktop uses Anthropic models. ContextDrop MCP is installed; BerrelEye cannot replace its provider.",
-    "cursor": "Set Cursor -> Settings -> Models -> OpenAI API Key and Override Base URL to the BerrelEye gateway, then use model 'auto'. MCP is installed automatically.",
-    "gemini": "Gemini CLI uses the Gemini API. ContextDrop MCP is installed; BerrelEye cannot replace its provider.",
-    "windsurf": "Set Windsurf's OpenAI-compatible base URL to the BerrelEye gateway in its model settings. MCP is installed automatically.",
+    "claude-code": "Claude Code speaks the Anthropic Messages API; Zuno currently exposes OpenAI-compatible /v1/chat/completions. ContextDrop MCP is installed, but keep Claude's native provider until an Anthropic-compatible ingress lands.",
+    "claude-desktop": "Claude Desktop uses Anthropic models. ContextDrop MCP is installed; Zuno cannot replace its provider.",
+    "cursor": "Set Cursor -> Settings -> Models -> OpenAI API Key and Override Base URL to the Zuno gateway, then use model 'auto'. MCP is installed automatically.",
+    "gemini": "Gemini CLI uses the Gemini API. ContextDrop MCP is installed; Zuno cannot replace its provider.",
+    "windsurf": "Set Windsurf's OpenAI-compatible base URL to the Zuno gateway in its model settings. MCP is installed automatically.",
 }
 
 
@@ -443,7 +443,7 @@ INSTALLERS: dict[str, Callable[[argparse.Namespace, str], list[str]]] = {
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Install BerrelEye + ContextDrop into local agent harnesses.")
+    parser = argparse.ArgumentParser(description="Install Zuno + ContextDrop into local agent harnesses.")
     parser.add_argument(
         "--harness",
         default="auto",
@@ -451,14 +451,14 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     )
     parser.add_argument("--gateway-url", default="http://127.0.0.1:8080")
     parser.add_argument("--contextdrop-url", default="http://127.0.0.1:8787")
-    parser.add_argument("--api-key", default=os.environ.get("BERRELEYE_API_KEY", ""))
+    parser.add_argument("--api-key", default=os.environ.get("ZUNO_API_KEY", ""))
     parser.add_argument("--model", default="kc/openrouter/free", help="default gateway model id")
     parser.add_argument("--mcp-command", default=None)
     parser.add_argument("--no-instructions", action="store_true")
     parser.add_argument(
         "--set-default",
         action="store_true",
-        help="make BerrelEye the default model for this harness (all prompts/tokens)",
+        help="make Zuno the default model for this harness (all prompts/tokens)",
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--json", action="store_true")
@@ -533,7 +533,7 @@ def main(argv: list[str]) -> int:
             if result.get("note"):
                 print(f"  note: {result['note']}")
         if not args.api_key and any(h in selected for h in ("opencode", "codex")):
-            print("\nSet a real gateway key: rerun with --api-key or export BERRELEYE_API_KEY.")
+            print("\nSet a real gateway key: rerun with --api-key or export ZUNO_API_KEY.")
         print("\nRestart the harness(es) after installation.")
 
     return 1 if failures else 0

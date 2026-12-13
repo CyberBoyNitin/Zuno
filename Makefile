@@ -17,14 +17,14 @@ contextdrop:
 
 build: contextdrop
 	mkdir -p bin
-	cd apps/gateway && go build -o ../../bin/berreleye-gateway ./cmd/server
+	cd apps/gateway && go build -o ../../bin/zuno-gateway ./cmd/server
 	cd apps/web && npm run build
 
 up:
-	python scripts/berreleye.py up --with-web
+	python scripts/zuno.py up --with-web
 
 down:
-	python scripts/berreleye.py down
+	python scripts/zuno.py down
 
 install:
 	python scripts/integrate.py --harness auto

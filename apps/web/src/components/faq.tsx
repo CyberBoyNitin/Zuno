@@ -9,11 +9,11 @@ import { Minus, Plus } from "@phosphor-icons/react";
 
 const ITEMS = [
   {
-    q: "Is BerrelEye free to use?",
-    a: "Yes. BerrelEye is open source under the MIT license and runs on your own infrastructure. There is no subscription, per-request fee, or payment to use it — you only pay your LLM provider for the traffic you send.",
+    q: "Is Zuno free to use?",
+    a: "Yes. Zuno is open source under the MIT license and runs on your own infrastructure. There is no subscription, per-request fee, or payment to use it — you only pay your LLM provider for the traffic you send.",
   },
   {
-    q: "Does BerrelEye change which model answers my users?",
+    q: "Does Zuno change which model answers my users?",
     a: "Not unless you ask it to. The default SHADOW mode keeps your requested model and only records what a cheaper route would have done. Switch a policy to AUTO when the rows convince you — every reroute carries recorded reasons.",
   },
   {
@@ -26,7 +26,7 @@ const ITEMS = [
   },
   {
     q: "Do I need to change my SDK or prompts?",
-    a: "No. BerrelEye speaks the OpenAI chat-completions protocol: swap the base URL for your gateway endpoint, send the same payload, and keep your SDK, prompts, and streaming code untouched.",
+    a: "No. Zuno speaks the OpenAI chat-completions protocol: swap the base URL for your gateway endpoint, send the same payload, and keep your SDK, prompts, and streaming code untouched.",
   },
   {
     q: "What happens when a provider fails?",
@@ -75,7 +75,7 @@ export function Faq() {
             <div
               id={`faq-panel-${i}`}
               data-open={isOpen}
-              className="be-collapse"
+              className="zuno-collapse"
             >
               <div>
                 <p className="measure max-w-3xl px-5 pb-5 pl-[68px] pr-6 text-sm leading-7 text-ink-2 sm:px-6 sm:pl-[76px]">

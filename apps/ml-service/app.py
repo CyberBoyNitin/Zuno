@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="berreleye-ml-service", version="0.1.0")
+app = FastAPI(title="zuno-ml-service", version="0.1.0")
 
 WARNING = "deterministic fallback; not exhaustive"
 

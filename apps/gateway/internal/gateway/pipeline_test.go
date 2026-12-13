@@ -5,13 +5,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/auth"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/cache"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/config"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/health"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/models"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/ratelimit"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/store"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/auth"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/cache"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/health"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/ratelimit"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/store"
 )
 
 func testDeps() (*Deps, store.Store) {

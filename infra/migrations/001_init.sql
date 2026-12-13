@@ -1,4 +1,4 @@
--- BerrelEye initial schema. Every tenant-owned table carries organization_id.
+-- Zuno initial schema. Every tenant-owned table carries organization_id.
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS vector;
 

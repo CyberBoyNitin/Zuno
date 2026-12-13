@@ -1,23 +1,23 @@
-# Prebuilt-image stack for tagged BerrelEye releases.
+# Prebuilt-image stack for tagged Zuno releases.
 # Usage:
 #   cp .env.example .env   # set ENCRYPTION_KEY
 #   docker compose -f docker-compose.release.yml up -d
-# Pin a version with BERRELEYE_VERSION=1.0.0 (defaults to latest).
+# Pin a version with ZUNO_VERSION=2.0.0 (defaults to latest).
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: berreleye
-      POSTGRES_PASSWORD: berreleye
-      POSTGRES_DB: berreleye
+      POSTGRES_USER: zuno
+      POSTGRES_PASSWORD: zuno
+      POSTGRES_DB: zuno
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     command: ["-c", "shared_preload_libraries=pg_stat_statements", "-c", "max_connections=200"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U berreleye"]
+      test: ["CMD-SHELL", "pg_isready -U zuno"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -36,7 +36,7 @@ services:
       retries: 10
 
   contextdrop:
-    image: ghcr.io/cyberboynitin/berreleye-contextdrop:${BERRELEYE_VERSION:-latest}
+    image: ghcr.io/cyberboynitin/zuno-contextdrop:${ZUNO_VERSION:-latest}
     restart: unless-stopped
     environment:
       CONTEXTDROP_ALLOW_NON_LOOPBACK: "true"
@@ -49,13 +49,13 @@ services:
       retries: 10
 
   gateway:
-    image: ghcr.io/cyberboynitin/berreleye-gateway:${BERRELEYE_VERSION:-latest}
+    image: ghcr.io/cyberboynitin/zuno-gateway:${ZUNO_VERSION:-latest}
     restart: unless-stopped
     env_file:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgres://berreleye:berreleye@postgres:5432/berreleye?sslmode=disable
+      DATABASE_URL: postgres://zuno:zuno@postgres:5432/zuno?sslmode=disable
       REDIS_URL: redis://redis:6379/0
       ML_SERVICE_URL: http://ml-service:8001
       STORE: postgres
@@ -84,7 +84,7 @@ services:
         condition: service_healthy
 
   ml-service:
-    image: ghcr.io/cyberboynitin/berreleye-ml-service:${BERRELEYE_VERSION:-latest}
+    image: ghcr.io/cyberboynitin/zuno-ml-service:${ZUNO_VERSION:-latest}
     restart: unless-stopped
     env_file:
       - path: .env
@@ -93,7 +93,7 @@ services:
       - "8001:8001"
 
   web:
-    image: ghcr.io/cyberboynitin/berreleye-web:${BERRELEYE_VERSION:-latest}
+    image: ghcr.io/cyberboynitin/zuno-web:${ZUNO_VERSION:-latest}
     restart: unless-stopped
     env_file:
       - path: .env

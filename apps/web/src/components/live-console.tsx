@@ -151,7 +151,7 @@ export function LiveConsole() {
             </button>
           </div>
         ) : resp ? (
-          <pre className="be-fade-in max-h-[380px] overflow-auto p-4 font-mono text-xs leading-6 text-ink-1 tnum">
+          <pre className="zuno-fade-in max-h-[380px] overflow-auto p-4 font-mono text-xs leading-6 text-ink-1 tnum">
             {resp.body}
           </pre>
         ) : (

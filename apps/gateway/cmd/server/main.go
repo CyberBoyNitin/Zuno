@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/api"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/config"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/observability"
-	"github.com/CyberBoyNitin/BerrelEye/apps/gateway/internal/store"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/api"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/observability"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/store"
 )
 
 func main() {

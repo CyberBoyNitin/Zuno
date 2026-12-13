@@ -12,16 +12,16 @@ import { formatUSD2 } from "@/lib/format";
 // table by the caller (same numbers, see pages).
 
 const SERIES = [
-  "var(--be-chart-1)",
-  "var(--be-chart-2)",
-  "var(--be-chart-3)",
-  "var(--be-chart-4)",
-  "var(--be-chart-5)",
-  "var(--be-chart-6)",
+  "var(--zuno-chart-1)",
+  "var(--zuno-chart-2)",
+  "var(--zuno-chart-3)",
+  "var(--zuno-chart-4)",
+  "var(--zuno-chart-5)",
+  "var(--zuno-chart-6)",
 ];
 
 const TICK = {
-  fill: "var(--be-ink-3)",
+  fill: "var(--zuno-ink-3)",
   fontSize: 11,
   fontFamily: "var(--font-geist-mono), ui-monospace, monospace",
 } as const;
@@ -47,15 +47,15 @@ export function SpendBars({ points }: { points: Array<{ date: string; spend: num
     <div className="h-[260px] w-full" role="img" aria-label={`Spend by day in USD, ${points.length} days`}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={points} margin={{ top: 8, right: 8, bottom: 22, left: 4 }} barCategoryGap="28%">
-          <CartesianGrid stroke="var(--be-line-1)" strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke="var(--zuno-line-1)" strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="date"
             tick={TICK}
             tickLine={false}
-            axisLine={{ stroke: "var(--be-line-1)" }}
+            axisLine={{ stroke: "var(--zuno-line-1)" }}
             interval={interval}
             tickFormatter={(d: string | number) => String(d).slice(5)}
-            label={{ value: "Date", position: "insideBottom", offset: -12, fill: "var(--be-ink-3)", fontSize: 11 }}
+            label={{ value: "Date", position: "insideBottom", offset: -12, fill: "var(--zuno-ink-3)", fontSize: 11 }}
           />
           <YAxis
             tick={TICK}
@@ -63,9 +63,9 @@ export function SpendBars({ points }: { points: Array<{ date: string; spend: num
             axisLine={false}
             width={68}
             tickFormatter={(v: string | number) => (Math.abs(Number(v)) >= 100 ? `$${Math.round(Number(v))}` : formatUSD2(Number(v)))}
-            label={{ value: "USD / day", angle: -90, position: "insideLeft", fill: "var(--be-ink-3)", fontSize: 11 }}
+            label={{ value: "USD / day", angle: -90, position: "insideLeft", fill: "var(--zuno-ink-3)", fontSize: 11 }}
           />
-          <Tooltip cursor={{ fill: "var(--be-hover)", opacity: 0.35 }} content={(props) => <ChartTip {...props} />} />
+          <Tooltip cursor={{ fill: "var(--zuno-hover)", opacity: 0.35 }} content={(props) => <ChartTip {...props} />} />
           <Bar dataKey="spend" name="Spend (USD)" fill={SERIES[0]} radius={[4, 4, 0, 0]} maxBarSize={30} />
         </BarChart>
       </ResponsiveContainer>
@@ -81,14 +81,14 @@ export function SplitBars({ rows }: { rows: Array<{ source: string; amount: numb
     <div style={{ height }} className="w-full" role="img" aria-label={`Savings by source in USD, ${rows.length} sources`}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 12, bottom: 22, left: 8 }}>
-          <CartesianGrid stroke="var(--be-line-1)" strokeDasharray="3 3" horizontal={false} />
+          <CartesianGrid stroke="var(--zuno-line-1)" strokeDasharray="3 3" horizontal={false} />
           <XAxis
             type="number"
             tick={TICK}
             tickLine={false}
-            axisLine={{ stroke: "var(--be-line-1)" }}
+            axisLine={{ stroke: "var(--zuno-line-1)" }}
             tickFormatter={(v: string | number) => `$${Math.round(Number(v))}`}
-            label={{ value: "USD", position: "insideBottom", offset: -12, fill: "var(--be-ink-3)", fontSize: 11 }}
+            label={{ value: "USD", position: "insideBottom", offset: -12, fill: "var(--zuno-ink-3)", fontSize: 11 }}
           />
           <YAxis
             type="category"
@@ -98,7 +98,7 @@ export function SplitBars({ rows }: { rows: Array<{ source: string; amount: numb
             axisLine={false}
             width={132}
           />
-          <Tooltip cursor={{ fill: "var(--be-hover)", opacity: 0.35 }} content={(props) => <ChartTip {...props} />} />
+          <Tooltip cursor={{ fill: "var(--zuno-hover)", opacity: 0.35 }} content={(props) => <ChartTip {...props} />} />
           <Bar dataKey="amount" name="Saved (USD)" radius={[0, 4, 4, 0]} maxBarSize={22}>
             {rows.map((r, i) => (
               <Cell key={`${r.source}-${i}`} fill={SERIES[i % SERIES.length]} />

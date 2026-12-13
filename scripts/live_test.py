@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Live end-to-end verification of the combined BerrelEye + ContextDrop stack.
+"""Live end-to-end verification of the combined Zuno + ContextDrop stack.
 
-Requires the stack to be running (scripts/berreleye.py up --with-web) and the
+Requires the stack to be running (scripts/zuno.py up --with-web) and the
 harness installer to have run at least once.
 """
 
@@ -69,7 +69,7 @@ def main() -> int:
     ap.add_argument("--gateway", default="http://127.0.0.1:8080")
     ap.add_argument("--engine", default="http://127.0.0.1:8787")
     ap.add_argument("--web", default="http://localhost:3000")
-    ap.add_argument("--key", default="sk-berreleye-local-dev")
+    ap.add_argument("--key", default="sk-zuno-local-dev")
     args = ap.parse_args()
     gw, eng = args.gateway.rstrip("/"), args.engine.rstrip("/")
     auth = {"Authorization": "Bearer " + args.key}
@@ -92,7 +92,7 @@ def main() -> int:
     jar = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     try:
-        _, _, me, _ = fetch(gw + "/api/auth/login", "POST", {"email": "demo@berreleye.dev", "password": "demo1234!"}, opener=opener)
+        _, _, me, _ = fetch(gw + "/api/auth/login", "POST", {"email": "demo@zuno.dev", "password": "demo1234!"}, opener=opener)
         check("dashboard login", bool(me.get("user", {}).get("email")), str(me.get("user", {}).get("email")))
     except Exception as exc:
         check("dashboard login", False, str(exc))
@@ -251,7 +251,7 @@ def main() -> int:
             text = path.read_text(encoding="utf-8-sig", errors="replace")
             before[name] = hashlib.sha256(text.encode()).hexdigest()
             needs_provider = name in ("opencode", "codex")
-            ok = "contextdrop" in text and (not needs_provider or "berreleye" in text)
+            ok = "contextdrop" in text and (not needs_provider or "zuno" in text)
             check("harness " + name, ok, str(path))
         except Exception as exc:
             check("harness " + name, False, str(exc))
@@ -289,7 +289,7 @@ def main() -> int:
         check("fail-open response", False, str(exc))
     finally:
         try:
-            subprocess.run([sys.executable, str(REPO / "scripts" / "berreleye.py"), "up"], capture_output=True, timeout=120)
+            subprocess.run([sys.executable, str(REPO / "scripts" / "zuno.py"), "up"], capture_output=True, timeout=120)
             restarted = fetch(gw + "/api/context", opener=opener)[2]
             check("engine restarted", restarted["engine"]["reachable"] is True, str(restarted["engine"].get("status")))
         except Exception as exc:
