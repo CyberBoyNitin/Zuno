@@ -1,0 +1,42 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# Automatic HTTPS for the public SaaS hostname. Caddy obtains and renews the
+# certificate on its own; keep ports 80 and 443 reachable from the internet.
+{$SAAS_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+
+	# Dashboard session API, OpenAI-compatible gateway, and health checks.
+	# Replace client-supplied forwarding headers so rate limits cannot be
+	# bypassed by spoofing X-Forwarded-For.
+	@gateway path /api/* /v1/* /health /ready
+	handle @gateway {
+		reverse_proxy gateway:8080 {
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	# Next.js dashboard and marketing site.
+	handle {
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}

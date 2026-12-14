@@ -1,0 +1,158 @@
+# Zuno free hosted SaaS stack.
+#
+# One public origin (Caddy on :80/:443) serves the Next.js app and proxies
+# /api, /v1, /health, and /ready to the Go gateway. Postgres, Redis, the ML
+# service, and ContextDrop stay on the private Compose network.
+#
+# Usage:
+#   cd deploy/saas
+#   cp env.saas.example .env
+#   docker compose -f docker-compose.saas.yml up -d
+name: zuno-saas
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SAAS_DOMAIN: ${SAAS_DOMAIN:?set SAAS_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      gateway:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      POSTGRES_USER: zuno
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: zuno
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    command: ["-c", "max_connections=200"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zuno -d zuno"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  contextdrop:
+    image: ghcr.io/cyberboynitin/zuno-contextdrop:${ZUNO_VERSION:-latest}
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      CONTEXTDROP_ALLOW_NON_LOOPBACK: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  ml-service:
+    image: ghcr.io/cyberboynitin/zuno-ml-service:${ZUNO_VERSION:-latest}
+    restart: unless-stopped
+    logging: *default-logging
+
+  gateway:
+    image: ghcr.io/cyberboynitin/zuno-gateway:${ZUNO_VERSION:-latest}
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      DATABASE_URL: postgres://zuno:${POSTGRES_PASSWORD}@postgres:5432/zuno?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      ML_SERVICE_URL: http://ml-service:8001
+      STORE: postgres
+      BIND_ADDR: 0.0.0.0
+      PORT: "8080"
+
+      # Hosted mode: no demo tenant, no memory fallback, secure cookies.
+      SAAS_MODE: "true"
+      SIGNUP_ENABLED: "${SIGNUP_ENABLED:-true}"
+      PUBLIC_APP_URL: https://${SAAS_DOMAIN}
+      TRUST_PROXY: "true"
+      CORS_ORIGIN: https://${SAAS_DOMAIN}
+      COOKIE_SECURE: "true"
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in .env}
+      SEED_DEMO: "false"
+
+      # Free-tier abuse controls. These are usage limits, not billing.
+      SIGNUP_RATE_LIMIT_PER_HOUR: "${SIGNUP_RATE_LIMIT_PER_HOUR:-5}"
+      LOGIN_RATE_LIMIT_PER_MIN: "${LOGIN_RATE_LIMIT_PER_MIN:-10}"
+      FREE_RATE_LIMIT_ORG_PER_MIN: "${FREE_RATE_LIMIT_ORG_PER_MIN:-120}"
+      FREE_RATE_LIMIT_KEY_PER_MIN: "${FREE_RATE_LIMIT_KEY_PER_MIN:-60}"
+      FREE_RATE_LIMIT_IP_PER_MIN: "${FREE_RATE_LIMIT_IP_PER_MIN:-60}"
+      MAX_API_KEYS_PER_ORG: "${MAX_API_KEYS_PER_ORG:-5}"
+
+      # ContextDrop runs privately on the Compose network.
+      CONTEXTDROP_ENABLED: "true"
+      CONTEXTDROP_URL: http://contextdrop:8787
+      CONTEXTDROP_MIN_BYTES: "${CONTEXTDROP_MIN_BYTES:-4096}"
+      CONTEXTDROP_STRATEGY: "${CONTEXTDROP_STRATEGY:-balanced}"
+      CONTEXTDROP_ROLES: "${CONTEXTDROP_ROLES:-tool}"
+
+      # Optional platform provider credentials. Users can also save their own
+      # provider keys in the dashboard; Zuno does not include provider credits.
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      OPENAI_COMPAT_BASE_URL: "${OPENAI_COMPAT_BASE_URL:-}"
+      OPENAI_COMPAT_API_KEY: "${OPENAI_COMPAT_API_KEY:-}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+      contextdrop:
+        condition: service_healthy
+
+  web:
+    image: ghcr.io/cyberboynitin/zuno-web:${ZUNO_VERSION:-latest}
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      GATEWAY_INTERNAL_URL: http://gateway:8080
+      NEXT_PUBLIC_API_URL: ""
+      # Lets the marketing live console hide the self-hosted demo key.
+      SAAS_MODE: "true"
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  redisdata:
+  caddy_data:
+  caddy_config:

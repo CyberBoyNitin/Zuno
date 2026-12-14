@@ -2,13 +2,17 @@ package api
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
+	"net/mail"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/auth"
+	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
 	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/models"
+	"github.com/google/uuid"
 )
 
 // ---------- dashboard auth ----------
@@ -28,52 +32,137 @@ func (s *Server) handleSignup(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, r, 405, "method_not_allowed", "Use POST.")
 		return
 	}
+	if !s.cfg.SignupEnabled {
+		writeErr(w, r, 403, "signup_disabled", "Account signup is disabled on this deployment.")
+		return
+	}
+	if !s.limiter.AllowWindow(r.Context(), "signup:"+s.clientIP(r), s.cfg.SignupRateLimitPerHour, time.Hour) {
+		w.Header().Set("Retry-After", "3600")
+		writeErr(w, r, 429, "rate_limited", "Too many signup attempts. Try again later.")
+		return
+	}
 	var body struct {
 		Email    string `json:"email"`
 		Password string `json:"password"`
 		OrgName  string `json:"org_name"`
 	}
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Email == "" || len(body.Password) < 8 {
-		writeErr(w, r, 400, "invalid_request", "Email and password (min 8 chars) required.")
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeErr(w, r, 400, "invalid_request", "Malformed JSON.")
 		return
 	}
-	if _, err := s.store.GetUserByEmail(body.Email); err == nil {
+	email, ok := normalizeEmail(body.Email)
+	if !ok || len(body.Password) < 8 || len(body.Password) > 200 {
+		writeErr(w, r, 400, "invalid_request", "A valid email and password (8-200 chars) are required.")
+		return
+	}
+	if _, err := s.store.GetUserByEmail(email); err == nil {
 		writeErr(w, r, 409, "conflict", "Email already registered.")
 		return
 	}
-	hash, _ := auth.HashPassword(body.Password)
-	u, err := s.store.CreateUser(body.Email, hash)
+	orgName := strings.TrimSpace(body.OrgName)
+	if orgName == "" {
+		orgName = strings.Split(email, "@")[0] + "'s org"
+	}
+	if len(orgName) > 80 {
+		writeErr(w, r, 400, "invalid_request", "Organization name must be 80 characters or fewer.")
+		return
+	}
+	hash, err := auth.HashPassword(body.Password)
 	if err != nil {
 		writeErr(w, r, 500, "internal", "Could not create user.")
 		return
 	}
-	orgName := body.OrgName
-	if orgName == "" {
-		orgName = strings.Split(body.Email, "@")[0] + "'s org"
+	u, err := s.store.CreateUser(email, hash)
+	if err != nil {
+		if _, lookupErr := s.store.GetUserByEmail(email); lookupErr == nil {
+			writeErr(w, r, 409, "conflict", "Email already registered.")
+			return
+		}
+		writeErr(w, r, 500, "internal", "Could not create user.")
+		return
 	}
-	slug := strings.ToLower(strings.ReplaceAll(strings.Split(body.Email, "@")[0], ".", "-")) + "-" + strconv.FormatInt(time.Now().Unix()%10000, 10)
+	slug := slugify(strings.Split(email, "@")[0]) + "-" + uuid.NewString()[:8]
 	org, err := s.store.CreateOrganization(orgName, slug)
 	if err != nil {
 		writeErr(w, r, 500, "internal", "Could not create organization.")
 		return
 	}
 	_ = s.store.AddMembership(org.ID, u.ID, "admin")
-	_ = s.store.SaveRoutingPolicy(defaultPolicyFor(org.ID))
+	_ = s.store.SaveRoutingPolicy(s.defaultPolicyFor(org.ID))
 	s.setSession(w, u.ID, org.ID)
 	s.audit(org.ID, u.Email, "signup", "")
 	writeJSON(w, 201, map[string]any{"user": map[string]any{"id": u.ID, "email": u.Email}, "organization": org})
 }
 
-func defaultPolicyFor(orgID string) *models.RoutingPolicy {
+func (s *Server) defaultPolicyFor(orgID string) *models.RoutingPolicy {
 	return &models.RoutingPolicy{OrganizationID: orgID, OptimizationMode: models.OptShadow, DefaultModel: "mock-medium",
 		QualityWeight: 0.5, CostWeight: 0.35, LatencyWeight: 0.15, SemanticCache: false, SemanticThreshold: 0.92,
 		CacheTTLSeconds: 3600, BudgetBehavior: "ALERT_ONLY",
-		RateLimitOrgPerMin: 600, RateLimitKeyPerMin: 300, RateLimitIPPerMin: 300}
+		RateLimitOrgPerMin: s.cfg.FreeRateLimitOrgPerMin, RateLimitKeyPerMin: s.cfg.FreeRateLimitKeyPerMin, RateLimitIPPerMin: s.cfg.FreeRateLimitIPPerMin}
+}
+
+// constrainHostedPolicy keeps free-tier limits and response retention under
+// operator control. Users may tune routing and budgets, but they cannot raise
+// their own request caps or keep cached responses longer than the hosted cap.
+func (s *Server) constrainHostedPolicy(p *models.RoutingPolicy) {
+	if !s.cfg.SaaSMode {
+		return
+	}
+	p.RateLimitOrgPerMin = s.cfg.FreeRateLimitOrgPerMin
+	p.RateLimitKeyPerMin = s.cfg.FreeRateLimitKeyPerMin
+	p.RateLimitIPPerMin = s.cfg.FreeRateLimitIPPerMin
+	if p.CacheTTLSeconds > config.MaxHostedCacheTTLSeconds {
+		p.CacheTTLSeconds = config.MaxHostedCacheTTLSeconds
+	}
+}
+
+func normalizeEmail(raw string) (string, bool) {
+	email := strings.ToLower(strings.TrimSpace(raw))
+	if email == "" || len(email) > 254 {
+		return "", false
+	}
+	addr, err := mail.ParseAddress(email)
+	if err != nil || addr.Address != email {
+		return "", false
+	}
+	return email, true
+}
+
+func slugify(raw string) string {
+	raw = strings.ToLower(strings.TrimSpace(raw))
+	var b strings.Builder
+	lastDash := false
+	for _, r := range raw {
+		switch {
+		case r >= 'a' && r <= 'z', r >= '0' && r <= '9':
+			b.WriteRune(r)
+			lastDash = false
+		case !lastDash:
+			b.WriteByte('-')
+			lastDash = true
+		}
+	}
+	out := strings.Trim(b.String(), "-")
+	if out == "" {
+		return "org"
+	}
+	if len(out) > 40 {
+		out = strings.Trim(out[:40], "-")
+	}
+	if out == "" {
+		return "org"
+	}
+	return out
 }
 
 func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		writeErr(w, r, 405, "method_not_allowed", "Use POST.")
+		return
+	}
+	if !s.limiter.Allow(r.Context(), "login:"+s.clientIP(r), s.cfg.LoginRateLimitPerMin) {
+		w.Header().Set("Retry-After", "60")
+		writeErr(w, r, 429, "rate_limited", "Too many login attempts. Try again later.")
 		return
 	}
 	var body struct {
@@ -84,7 +173,12 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, r, 400, "invalid_request", "Malformed JSON.")
 		return
 	}
-	u, err := s.store.GetUserByEmail(body.Email)
+	email, ok := normalizeEmail(body.Email)
+	if !ok || body.Password == "" {
+		writeErr(w, r, 401, "invalid_credentials", "Invalid email or password.")
+		return
+	}
+	u, err := s.store.GetUserByEmail(email)
 	if err != nil || !auth.CheckPassword(u.PasswordHash, body.Password) {
 		writeErr(w, r, 401, "invalid_credentials", "Invalid email or password.")
 		return
@@ -159,6 +253,23 @@ func (s *Server) handleKeys(w http.ResponseWriter, r *http.Request) {
 		if body.Environment == "" {
 			body.Environment = "live"
 		}
+		if s.cfg.MaxAPIKeysPerOrg > 0 {
+			keys, err := s.store.ListAPIKeys(o)
+			if err != nil {
+				writeErr(w, r, 500, "internal", "Could not check API key limit.")
+				return
+			}
+			active := 0
+			for _, k := range keys {
+				if k.RevokedAt == nil {
+					active++
+				}
+			}
+			if active >= s.cfg.MaxAPIKeysPerOrg {
+				writeErr(w, r, 403, "limit_exceeded", "This organization has reached its API key limit. Revoke an unused key first.")
+				return
+			}
+		}
 		full, prefix, hash, _ := auth.NewAPIKey()
 		k := &models.APIKey{OrganizationID: o, Name: body.Name, Environment: body.Environment, KeyPrefix: prefix, KeyHash: hash, Permissions: "gateway:chat"}
 		if err := s.store.CreateAPIKey(k); err != nil {
@@ -226,6 +337,10 @@ func (s *Server) handleProviders(w http.ResponseWriter, r *http.Request) {
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Provider == "" {
 			writeErr(w, r, 400, "invalid_request", "provider is required.")
+			return
+		}
+		if s.cfg.SaaSMode && strings.TrimSpace(body.BaseURL) != "" {
+			writeErr(w, r, 400, "invalid_request", "Custom provider base URLs are disabled on hosted Zuno. Leave Base URL blank to use the platform endpoint.")
 			return
 		}
 		enc, err := auth.Encrypt(s.cfg.EncryptionKey, []byte(body.APIKey))
@@ -309,6 +424,7 @@ func (s *Server) handleRouting(w http.ResponseWriter, r *http.Request) {
 			writeErr(w, r, 400, "invalid_request", "optimization_mode must be OFF|SHADOW|RECOMMEND|AUTO.")
 			return
 		}
+		s.constrainHostedPolicy(&p)
 		if err := s.store.SaveRoutingPolicy(&p); err != nil {
 			writeErr(w, r, 500, "internal", "Could not save policy.")
 			return
@@ -649,10 +765,12 @@ func (s *Server) handleOnboarding(w http.ResponseWriter, r *http.Request) {
 	provs, _ := s.store.ListProviders(o)
 	list, total, _ := s.store.ListRequests(o, 1, 0)
 	_ = list
+	endpoint := s.publicBaseURL(r) + "/v1"
+	curl := fmt.Sprintf("curl %s/chat/completions -H \"Authorization: Bearer YOUR_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"auto\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'", endpoint)
 	writeJSON(w, 200, map[string]any{
-		"endpoint":           "http://localhost:8080/v1",
+		"endpoint":           endpoint,
 		"steps":              []string{"Create organization", "Add provider", "Create gateway API key", "Copy endpoint", "Send first request"},
-		"curl":               "curl http://localhost:8080/v1/chat/completions -H \"Authorization: Bearer YOUR_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"auto\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'",
+		"curl":               curl,
 		"shadow_mode_active": shadow,
 		"progress": map[string]any{
 			"has_provider": len(provs) > 0,
@@ -725,6 +843,7 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 				writeErr(w, r, 400, "invalid_request", "optimization_mode must be OFF|SHADOW|RECOMMEND|AUTO.")
 				return
 			}
+			s.constrainHostedPolicy(body.RoutingPolicy)
 			if err := s.store.SaveRoutingPolicy(body.RoutingPolicy); err != nil {
 				writeErr(w, r, 500, "internal", "Could not save policy.")
 				return

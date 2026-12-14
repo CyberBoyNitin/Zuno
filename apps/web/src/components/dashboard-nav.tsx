@@ -26,7 +26,7 @@ import {
   Users,
   type Icon,
 } from "@phosphor-icons/react";
-import { API_BASE, MeResponse, getMe, logout } from "@/lib/api";
+import { API_BASE_LABEL, MeResponse, getMe, logout } from "@/lib/api";
 
 function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
@@ -190,9 +190,9 @@ export function DashboardNav() {
           </p>
           <p
             className="tnum mt-0.5 truncate font-mono text-[11px] text-ink-2"
-            title={me?.user?.email ?? API_BASE}
+            title={me?.user?.email ?? API_BASE_LABEL}
           >
-            {me?.user?.email ?? API_BASE}
+            {me?.user?.email ?? API_BASE_LABEL}
           </p>
           <div className="mt-3 flex items-center gap-2">
             <button
@@ -205,8 +205,8 @@ export function DashboardNav() {
               {loggingOut ? "Signing out…" : "Sign out"}
             </button>
           </div>
-          <p className="tnum mt-2 truncate font-mono text-[11px] text-ink-3" title={API_BASE}>
-            {API_BASE}
+          <p className="tnum mt-2 truncate font-mono text-[11px] text-ink-3" title={API_BASE_LABEL}>
+            {API_BASE_LABEL}
           </p>
         </div>
       </div>
@@ -310,9 +310,9 @@ export function DashboardNav() {
             </p>
             <p
               className="tnum mt-0.5 truncate font-mono text-[11px] text-ink-2"
-              title={me?.user?.email ?? API_BASE}
+              title={me?.user?.email ?? API_BASE_LABEL}
             >
-              {me?.user?.email ?? API_BASE}
+              {me?.user?.email ?? API_BASE_LABEL}
             </p>
             <div className="mt-3">
               <button
@@ -332,8 +332,8 @@ export function DashboardNav() {
               Gateway docs
               <ArrowSquareOut aria-hidden className="h-3.5 w-3.5" />
             </Link>
-            <p className="tnum mt-1 truncate text-center font-mono text-[11px] text-ink-3" title={API_BASE}>
-              {API_BASE}
+            <p className="tnum mt-1 truncate text-center font-mono text-[11px] text-ink-3" title={API_BASE_LABEL}>
+              {API_BASE_LABEL}
             </p>
           </div>
         ) : (

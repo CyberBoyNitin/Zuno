@@ -2,12 +2,21 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { ArrowUpRight, Hash } from "@/components/icons";
 import { CopyButton } from "./copy-button";
 
 export const metadata: Metadata = { title: "Docs — Zuno" };
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+function docsApiBase(host: string, proto: string): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+  if (configured) return configured;
+  const hostname = host.split(":")[0];
+  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1") {
+    return `http://${hostname}:8080`;
+  }
+  return `${proto}://${host}`;
+}
 
 const SECTIONS = [
   "quickstart",
@@ -49,7 +58,11 @@ function Pre({ code }: { code: string }) {
   );
 }
 
-export default function DocsPage() {
+export default async function DocsPage() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") || h.get("host") || "localhost:3000";
+  const proto = h.get("x-forwarded-proto")?.split(",")[0]?.trim() || (host.startsWith("localhost") || host.startsWith("127.0.0.1") ? "http" : "https");
+  const API = docsApiBase(host, proto);
   return (
     <div className="min-h-screen bg-paper font-display text-ink-1">
       <header className="sticky top-0 z-40 border-b border-line-1 bg-paper/90 backdrop-blur">

@@ -23,8 +23,8 @@ export default function SignupPage() {
     setBusy(true);
     setError(null);
     try {
-      await signup(email.trim(), password, orgName.trim() || email.trim());
-      router.push("/dashboard/overview");
+      await signup(email.trim(), password, orgName.trim());
+      router.push("/dashboard/onboarding");
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -48,7 +48,7 @@ export default function SignupPage() {
           <label htmlFor="org" className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-ink-2">
             <BuildingOffice size={13} aria-hidden="true" /> Organization name
           </label>
-          <input id="org" required value={orgName} onChange={(e) => setOrgName(e.target.value)} placeholder="Acme Inc" aria-invalid={error ? true : undefined} aria-describedby={error ? "signup-error" : undefined} className="h-11 w-full rounded-md border border-line-1 bg-raise px-3 py-1 text-sm text-ink-1 shadow-sm transition-colors placeholder:text-ink-3 hover:border-line-2 disabled:cursor-not-allowed disabled:opacity-50" />
+          <input id="org" required maxLength={80} value={orgName} onChange={(e) => setOrgName(e.target.value)} placeholder="Acme Inc" aria-invalid={error ? true : undefined} aria-describedby={error ? "signup-error" : undefined} className="h-11 w-full rounded-md border border-line-1 bg-raise px-3 py-1 text-sm text-ink-1 shadow-sm transition-colors placeholder:text-ink-3 hover:border-line-2 disabled:cursor-not-allowed disabled:opacity-50" />
         </div>
         <div className="space-y-1.5">
           <label htmlFor="email" className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-ink-2">
@@ -74,9 +74,20 @@ export default function SignupPage() {
               <CircleNotch size={16} aria-hidden="true" className="animate-spin" /> Creating…
             </>
           ) : (
-            "Analyze My AI Spend"
+            "Create free account"
           )}
         </button>
+        <p className="text-center text-[11px] leading-5 text-ink-3">
+          By creating an account, you agree to the{" "}
+          <Link href="/terms" className="underline underline-offset-2 hover:text-ink-1">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-ink-1">
+            Privacy Notice
+          </Link>
+          .
+        </p>
       </form>
     </AuthShell>
   );

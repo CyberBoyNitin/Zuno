@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/api"
 	"github.com/CyberBoyNitin/Zuno/apps/gateway/internal/config"
@@ -23,6 +24,10 @@ func main() {
 	if cfg.StoreMode == "postgres" {
 		pg, err := store.NewPostgres(ctx, cfg.DatabaseURL)
 		if err != nil {
+			if cfg.SaaSMode {
+				fmt.Fprintln(os.Stderr, "postgres unreachable in SaaS mode:", err)
+				os.Exit(1)
+			}
 			observability.Info("postgres unreachable, falling back to memory store")
 			st = store.NewMemory()
 		} else {
@@ -36,6 +41,21 @@ func main() {
 		st = store.NewMemory()
 	}
 	Seed(st, cfg.SeedDemo)
+	if pg, ok := st.(*store.Postgres); ok {
+		purge := func() {
+			if err := pg.PurgeExpiredCache(); err != nil {
+				observability.Warn("expired cache purge failed", "error", err)
+			}
+		}
+		purge()
+		go func() {
+			ticker := time.NewTicker(time.Hour)
+			defer ticker.Stop()
+			for range ticker.C {
+				purge()
+			}
+		}()
+	}
 	srv := api.New(cfg, st)
 	addr := cfg.BindAddr + ":" + cfg.Port
 	observability.Info("gateway listening on " + addr + " store=" + cfg.StoreMode)

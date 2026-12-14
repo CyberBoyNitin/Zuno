@@ -10,7 +10,7 @@ import { Minus, Plus } from "@phosphor-icons/react";
 const ITEMS = [
   {
     q: "Is Zuno free to use?",
-    a: "Yes. Zuno is open source under the MIT license and runs on your own infrastructure. There is no subscription, per-request fee, or payment to use it — you only pay your LLM provider for the traffic you send.",
+    a: "Yes. Zuno is open source under the MIT license and also available as a free hosted service. There is no subscription, per-request fee, or payment to use Zuno - you only pay your LLM provider for the traffic you send.",
   },
   {
     q: "Does Zuno change which model answers my users?",

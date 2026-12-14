@@ -115,7 +115,7 @@ export default function LandingPage() {
                       href="/signup"
                       className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-accent-ink transition-[background-color] hover:bg-accent-strong active:scale-[0.98]"
                     >
-                      Get started
+                      Create free account
                       <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
                     </Link>
                   </Magnetic>
@@ -128,7 +128,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
-                  Free &amp; open source · Self-host with Docker · No SDK changes
+                  Free hosted or self-hosted · No billing · No SDK changes
                 </p>
               </div>
             </div>
@@ -151,7 +151,7 @@ export default function LandingPage() {
                 <h2 id="console-heading" className="max-w-xl text-balance text-3xl font-semibold tracking-tighter md:text-4xl">
                   Send a request through the real pipeline.
                 </h2>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-ink-3">no signup · uses the test key</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-ink-3">live pipeline · demo key on self-hosted</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.08} className="mt-8">

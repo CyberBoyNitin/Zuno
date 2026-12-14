@@ -85,10 +85,22 @@ export function SiteFooter() {
       <div className="border-t border-line-1">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p className="font-mono text-[11px] text-ink-3">© 2026 Zuno · AI cost gateway</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <p className="font-mono text-[11px] text-ink-3">
               Example savings on this site are illustrative.
             </p>
+            <Link
+              href="/terms"
+              className="inline-flex min-h-[32px] items-center font-mono text-[11px] text-ink-3 transition-colors hover:text-ink-1"
+            >
+              Terms
+            </Link>
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-[32px] items-center font-mono text-[11px] text-ink-3 transition-colors hover:text-ink-1"
+            >
+              Privacy
+            </Link>
             <BackToTop />
           </div>
         </div>

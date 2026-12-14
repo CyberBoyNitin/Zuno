@@ -5,8 +5,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { CopyButton } from "@/app/docs/copy-button";
+import { resolveApiBase } from "@/lib/api";
 
 const CURL = `curl http://localhost:8080/v1/chat/completions \\
   -H "Authorization: Bearer YOUR_KEY" \\
@@ -53,8 +54,15 @@ const TABS = [
 
 export function SdkTabs() {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("curl");
+  const [apiBase, setApiBase] = useState("http://localhost:8080");
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const active = TABS.find((t) => t.id === tab) ?? TABS[0];
+  const activeCode =
+    active.id === "docker" ? active.code : active.code.replaceAll("http://localhost:8080", apiBase);
+
+  useEffect(() => {
+    setApiBase(resolveApiBase());
+  }, []);
 
   return (
     <div className="overflow-hidden rounded-xl border border-line-1 bg-card shadow-card">
@@ -94,7 +102,7 @@ export function SdkTabs() {
       </div>
       <div className="relative">
         <div className="absolute right-3 top-3 z-10">
-          <CopyButton text={active.code} />
+          <CopyButton text={activeCode} />
         </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.pre
@@ -106,7 +114,7 @@ export function SdkTabs() {
             transition={{ duration: 0.15, ease: "easeOut" }}
             className="tnum overflow-x-auto p-5 pr-16 font-mono text-xs leading-7 text-ink-1 sm:p-6 sm:pr-16"
           >
-            {active.code}
+            {activeCode}
           </motion.pre>
         </AnimatePresence>
       </div>

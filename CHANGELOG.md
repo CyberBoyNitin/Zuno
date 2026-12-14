@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.1.0 — Hosted SaaS foundation
+
+- Added `deploy/saas/`: Caddy automatic HTTPS, private Postgres/Redis/ML/
+  ContextDrop, same-origin `/api` and `/v1` routing, backups, and a deployment
+  guide. The hosted service is free, with no billing or paid plans.
+- Compose stacks now use `pgvector/pgvector:pg16`, matching the schema's
+  `vector` extension required by the semantic cache.
+- Added `SAAS_MODE`: requires Postgres, a real `ENCRYPTION_KEY`, and an HTTPS
+  `PUBLIC_APP_URL`; disables the demo tenant, refuses memory fallback, forces
+  secure cookies, and applies hosted signup defaults.
+- Added signup/login rate limiting, case-insensitive email normalization, email
+  validation, per-IP signup windows, and an active-API-key cap per organization.
+- Added free-tier defaults for org/key/IP request limits and configurable abuse
+  controls. Hosted organizations cannot raise their own request caps.
+- Added hosted safety controls: user-supplied provider base URLs are rejected
+  and stored base URLs are ignored in SaaS mode to prevent SSRF. When an
+  organization has no stored key, the operator's platform provider key is used.
+- Exact-match responses are cached in Redis. Semantic caching is opt-in; only
+  then are response bodies and embeddings written to Postgres. Hosted cache
+  TTLs are capped at 24 hours, and the gateway purges expired cache rows hourly.
+- The web app now supports same-origin API calls in hosted mode; local
+  development and Docker still resolve `:8080` from the web on `:3000`.
+- Added Terms and Privacy pages, signup acceptance links, and a hosted-mode
+  gate for the landing live demo.
+- Added `/site-config` for runtime hosted-state detection and a signup CTA in
+  place of the self-hosted demo console.
+- Caddy overwrites client forwarding headers so IP rate limits cannot be
+  spoofed. The SaaS Compose stack uses bounded Docker log rotation.
+
 ## 2.0.0 — Renamed to Zuno
 
 - Renamed the product, gateway, dashboard, CLI, installer, Compose stack,

@@ -6,11 +6,11 @@
  */
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, CircleNotch, PlugsConnected, Warning } from "@phosphor-icons/react";
+import { resolveApiBase } from "@/lib/api";
 
-const BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8080";
 const TEST_KEY = "sk-mock-client-enterprise-key-123";
 
 type Resp = { status: number; ms: number; model: string; body: string };
@@ -23,20 +23,37 @@ export function LiveConsole() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resp, setResp] = useState<Resp | null>(null);
+  const [hosted, setHosted] = useState<boolean | null>(null);
 
   useEffect(() => {
     let live = true;
-    fetch(`${BASE}/v1/models`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j) => {
+    const base = resolveApiBase();
+    fetch("/site-config", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { hosted: false }))
+      .then((config: { hosted?: boolean }) => {
         if (!live) return;
-        const ids = (j?.data ?? []).map((m: { id: string }) => m.id).filter(Boolean);
-        if (ids.length > 0) {
-          setModels(ids);
-          setModel((cur) => (ids.includes(cur) ? cur : ids.includes("gpt-4o-mini") ? "gpt-4o-mini" : ids[0]));
+        if (config.hosted) {
+          setHosted(true);
+          return;
         }
+        setHosted(false);
+        return fetch(`${base}/v1/models`)
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+          .then((j) => {
+            if (!live) return;
+            const ids = (j?.data ?? []).map((m: { id: string }) => m.id).filter(Boolean);
+            if (ids.length > 0) {
+              setModels(ids);
+              setModel((cur) => (ids.includes(cur) ? cur : ids.includes("gpt-4o-mini") ? "gpt-4o-mini" : ids[0]));
+            }
+          })
+          .catch(() => live && setModelsFailed(true));
       })
-      .catch(() => live && setModelsFailed(true));
+      .catch(() => {
+        if (!live) return;
+        setHosted(false);
+        setModelsFailed(true);
+      });
     return () => {
       live = false;
     };
@@ -46,8 +63,9 @@ export function LiveConsole() {
     setLoading(true);
     setError(null);
     const t0 = performance.now();
+    const base = resolveApiBase();
     try {
-      const r = await fetch(`${BASE}/v1/chat/completions`, {
+      const r = await fetch(`${base}/v1/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${TEST_KEY}` },
         body: JSON.stringify({ model, messages: [{ role: "user", content: message }] }),
@@ -62,11 +80,23 @@ export function LiveConsole() {
       setResp({ status: r.status, ms: Math.round(performance.now() - t0), model, body: pretty });
     } catch {
       setError(
-        `Gateway unreachable at ${BASE}. Start it with: STORE=memory SEED_DEMO=true go run ./cmd/server`
+        `Gateway unreachable at ${base}. Start it with: STORE=memory SEED_DEMO=true go run ./cmd/server`
       );
     } finally {
       setLoading(false);
     }
+  }
+
+  if (hosted === null) {
+    return (
+      <div className="rounded-xl border border-line-1 bg-card p-6 font-mono text-xs text-ink-3 shadow-card">
+        Checking live demo…
+      </div>
+    );
+  }
+
+  if (hosted) {
+    return <HostedConsole />;
   }
 
   return (
@@ -163,6 +193,37 @@ export function LiveConsole() {
             </p>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+function HostedConsole() {
+  return (
+    <div className="rounded-xl border border-line-1 bg-card p-6 shadow-card sm:p-8">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-ink-3">Hosted Zuno</p>
+      <h3 className="mt-3 max-w-xl text-balance text-2xl font-semibold tracking-tighter text-ink-1">
+        Run this with your own key.
+      </h3>
+      <p className="measure mt-3 max-w-xl text-sm leading-6 text-ink-2">
+        The live console uses the local demo key on self-hosted installs. On hosted Zuno,
+        create a free account, add your provider key, and send the same request through
+        your own gateway. There is no billing — you pay your model provider directly.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link
+          href="/signup"
+          className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition-[background-color] hover:bg-accent-strong active:scale-[0.98]"
+        >
+          Create free account
+          <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
+        </Link>
+        <Link
+          href="/docs"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-line-2 px-5 text-sm font-medium transition-[background-color] hover:bg-hover active:scale-[0.98]"
+        >
+          Read the quickstart
+        </Link>
       </div>
     </div>
   );

@@ -60,3 +60,6 @@ apps/contextdrop/**/target/
 # Combined launcher runtime state
 .run/
 bin/
+
+# Hosted SaaS local state
+deploy/saas/backups/

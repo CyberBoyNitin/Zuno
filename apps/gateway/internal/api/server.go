@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"net"
 	"net/http"
 	"strings"
 	"time"
@@ -131,6 +132,48 @@ func (s *Server) sessionAuth(r *http.Request) (userID, orgID string, ok bool) {
 		return "", "", false
 	}
 	return u, o, true
+}
+
+// clientIP returns the caller address for rate limiting. Forwarded headers are
+// only trusted when the deployment explicitly sets TRUST_PROXY=true (for
+// example, when Caddy or another reverse proxy is the only public entrypoint).
+func (s *Server) clientIP(r *http.Request) string {
+	if s.cfg.TrustProxy {
+		if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+			if first := strings.TrimSpace(strings.Split(xff, ",")[0]); net.ParseIP(first) != nil {
+				return first
+			}
+		}
+		if ip := strings.TrimSpace(r.Header.Get("X-Real-IP")); net.ParseIP(ip) != nil {
+			return ip
+		}
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err == nil {
+		return host
+	}
+	if r.RemoteAddr == "" {
+		return "unknown"
+	}
+	return r.RemoteAddr
+}
+
+// publicBaseURL returns the external origin used in onboarding examples.
+// Hosted deployments set PUBLIC_APP_URL; self-hosted installs fall back to the
+// request host and forwarded protocol.
+func (s *Server) publicBaseURL(r *http.Request) string {
+	if base := strings.TrimRight(s.cfg.PublicAppURL, "/"); base != "" {
+		return base
+	}
+	scheme := "http"
+	if r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https") || s.cfg.SecureCookies {
+		scheme = "https"
+	}
+	host := r.Host
+	if host == "" {
+		host = "localhost:8080"
+	}
+	return scheme + "://" + host
 }
 
 func (s *Server) requireSession(w http.ResponseWriter, r *http.Request) (string, string, bool) {

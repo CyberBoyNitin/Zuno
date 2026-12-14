@@ -58,3 +58,59 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
+
+  migrations:
+    name: Postgres migrations
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: zuno
+          POSTGRES_PASSWORD: zuno
+          POSTGRES_DB: zuno
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U zuno -d zuno"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install psql
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply migrations
+        run: |
+          for f in infra/migrations/*.sql; do
+            echo "Applying $f"
+            psql "postgres://zuno:zuno@127.0.0.1:5432/zuno?sslmode=disable" \
+              -v ON_ERROR_STOP=1 -f "$f"
+          done
+      - name: Verify pgvector and cache table
+        run: |
+          psql "postgres://zuno:zuno@127.0.0.1:5432/zuno?sslmode=disable" \
+            -v ON_ERROR_STOP=1 \
+            -c "SELECT extname FROM pg_extension WHERE extname='vector';" \
+            -c "SELECT indexname FROM pg_indexes WHERE tablename='cache_entries';"
+
+  compose:
+    name: Compose config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --env-file .env.example -f docker-compose.yml config --quiet
+      - run: docker compose --env-file .env.example -f docker-compose.release.yml config --quiet
+      - run: >-
+          SAAS_DOMAIN=zuno.example.com
+          ACME_EMAIL=admin@example.com
+          POSTGRES_PASSWORD=ci-password
+          ENCRYPTION_KEY=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+          docker compose --env-file deploy/saas/env.saas.example
+          -f deploy/saas/docker-compose.saas.yml config --quiet
+      - run: >-
+          docker run --rm
+          -v "${{ github.workspace }}/deploy/saas/Caddyfile:/etc/caddy/Caddyfile:ro"
+          -e SAAS_DOMAIN=zuno.example.com
+          -e ACME_EMAIL=admin@example.com
+          caddy:2.8-alpine caddy validate --config /etc/caddy/Caddyfile

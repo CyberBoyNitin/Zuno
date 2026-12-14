@@ -4,13 +4,27 @@
 // cookie (credentials: "include"). Never hard-code metrics in pages —
 // fetch here, render loading skeletons, empty states, and error states.
 //
-// Base URL: process.env.NEXT_PUBLIC_API_URL (default http://localhost:8080).
-// Server-side gateway URL (docker compose) is GATEWAY_INTERNAL_URL, but the
-// browser must use NEXT_PUBLIC_API_URL.
+// Base URL: NEXT_PUBLIC_API_URL when explicitly configured. Hosted Zuno is
+// same-origin (Caddy routes /api and /v1 to the gateway), so an empty value is
+// intentional. Local development and the local Docker stack expose the web on
+// :3000 and the gateway on :8080, which resolveApiBase() handles.
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-  "http://localhost:8080";
+const configuredApiBase = process.env.NEXT_PUBLIC_API_URL;
+
+export const API_BASE = configuredApiBase?.replace(/\/$/, "") ?? "";
+export const API_BASE_LABEL = API_BASE || "same origin";
+
+export function resolveApiBase(): string {
+  if (API_BASE) return API_BASE;
+  if (typeof window !== "undefined") {
+    const { hostname, port, protocol } = window.location;
+    if (port === "3000" || port === "3001") {
+      return `${protocol}//${hostname}:8080`;
+    }
+    return window.location.origin;
+  }
+  return (process.env.GATEWAY_INTERNAL_URL || "http://127.0.0.1:8080").replace(/\/$/, "");
+}
 
 export class ApiError extends Error {
   status: number;
@@ -33,7 +47,8 @@ export async function apiFetch<T>(
   path: string,
   init: FetchOptions = {}
 ): Promise<T> {
-  const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+  const base = resolveApiBase();
+  const url = path.startsWith("http") ? path : `${base}${path}`;
   let res: Response;
   try {
     res = await fetch(url, {
@@ -46,7 +61,7 @@ export async function apiFetch<T>(
     });
   } catch (err) {
     throw new Error(
-      `Cannot reach gateway at ${API_BASE}${path}. Is the gateway running? (${err instanceof Error ? err.message : String(err)})`
+      `Cannot reach gateway at ${base}${path}. Is the gateway running? (${err instanceof Error ? err.message : String(err)})`
     );
   }
   if (!res.ok) {

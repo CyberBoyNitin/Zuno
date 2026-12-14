@@ -51,8 +51,28 @@ docker compose up --build
 - ContextDrop API + dashboard: http://localhost:8787
 - Zuno dashboard: http://localhost:3000
 
-The Compose stack publishes ContextDrop on loopback only. The API is
-unauthenticated, so never expose it to an untrusted network.
+The stack uses `pgvector/pgvector:pg16` because semantic-cache embeddings are
+stored as Postgres vectors. ContextDrop is published on loopback only; its API
+is unauthenticated, so never expose it to an untrusted network.
+
+### Hosted SaaS (free)
+
+The repo includes a public, multi-tenant deployment in
+[`deploy/saas/`](deploy/saas/README.md): Caddy with automatic HTTPS, private
+Postgres/Redis/ContextDrop, free signup, secure cookies, and per-IP/per-org
+abuse limits. It has no billing, checkout, or paid plans; users bring their own
+provider keys or the operator supplies platform keys.
+
+```bash
+cd deploy/saas
+cp env.saas.example .env   # set SAAS_DOMAIN, ACME_EMAIL, ENCRYPTION_KEY, POSTGRES_PASSWORD
+docker compose -f docker-compose.saas.yml up -d
+```
+
+`SAAS_MODE=true` refuses to start without Postgres and a real encryption key,
+disables the demo tenant, and applies free-tier request caps. See the
+[deployment guide](deploy/saas/README.md) for DNS, backups, upgrades, and
+security notes.
 
 ### Upgrading from v1
 
@@ -167,6 +187,16 @@ All settings are environment variables; see [.env.example](.env.example).
 | `CONTEXTDROP_MIN_SAVINGS_PCT` | `5` | Ignore tiny reductions |
 | `CONTEXTDROP_PRESERVE_PATTERNS` | empty | Literal identifiers to protect |
 | `BIND_ADDR` | `127.0.0.1` | Gateway bind address (Docker uses `0.0.0.0`) |
+| `SAAS_MODE` | `false` | Hosted mode: Postgres required, demo disabled, secure cookies |
+| `PUBLIC_APP_URL` | empty (`https://...` hosted) | Canonical origin for onboarding links |
+| `TRUST_PROXY` | `false` (`true` hosted) | Trust proxy forwarding headers |
+| `SIGNUP_ENABLED` | `true` | Allow public account creation |
+| `SIGNUP_RATE_LIMIT_PER_HOUR` | `20` (`5` hosted) | Signups per IP per hour |
+| `LOGIN_RATE_LIMIT_PER_MIN` | `10` | Login attempts per IP per minute |
+| `FREE_RATE_LIMIT_ORG_PER_MIN` | `600` | Default organization request cap |
+| `FREE_RATE_LIMIT_KEY_PER_MIN` | `300` | Default API-key request cap |
+| `FREE_RATE_LIMIT_IP_PER_MIN` | `300` | Default caller-IP request cap |
+| `MAX_API_KEYS_PER_ORG` | `20` | Active API keys per organization |
 
 ---
 
@@ -178,6 +208,7 @@ apps/ml-service         FastAPI: PII detection, embeddings, classifier experimen
 apps/web                Next.js dashboard + landing + docs (Context page)
 apps/contextdrop        Embedded Rust engine: core, CLI, stdio MCP, local API, dashboard
 infra/migrations        Postgres migrations (003 = compression telemetry)
+deploy/saas             Caddy + private Postgres/Redis hosted SaaS stack
 scripts/zuno.py    Combined launcher / doctor
 scripts/integrate.py    Universal harness installer
 docs/                   Architecture, ContextDrop integration, harness matrix

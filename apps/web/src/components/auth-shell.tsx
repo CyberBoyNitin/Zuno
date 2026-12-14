@@ -4,7 +4,7 @@
  */
 import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react";
-import { API_BASE } from "@/lib/api";
+import { API_BASE_LABEL } from "@/lib/api";
 import { WebGLBackground } from "@/components/webgl-background";
 
 const SPECS: Array<[string, string]> = [
@@ -57,7 +57,7 @@ export function AuthShell({
             ))}
           </dl>
         </div>
-        <p className="tnum relative font-mono text-[11px] opacity-60">Gateway: {API_BASE}</p>
+        <p className="tnum relative font-mono text-[11px] opacity-60">Gateway: {API_BASE_LABEL}</p>
       </div>
 
       {/* Form column */}
@@ -94,7 +94,7 @@ export function AuthShell({
               {children}
               <div className="mt-4 text-center text-xs leading-5 text-ink-2">{footer}</div>
               <p className="tnum mt-2 text-center font-mono text-[10px] text-ink-3">
-                Gateway: {API_BASE}
+                Gateway: {API_BASE_LABEL}
               </p>
             </div>
           </div>

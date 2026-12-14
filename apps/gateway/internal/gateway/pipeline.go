@@ -478,13 +478,25 @@ func Execute(ctx context.Context, d *Deps, a *AuthResult, req models.ChatComplet
 		if ttl <= 0 {
 			ttl = time.Hour
 		}
-		d.Cache.Set(ctx, key, string(respJSON), ttl)
-		emb := currentEmbedding
-		if emb == nil {
-			embedText := systemPrompt(req.Messages) + "\x00" + string(normMsgs)
-			emb = fetchEmbedding(d.Config.MLServiceURL, embedText)
+		if d.Config.SaaSMode {
+			if maxTTL := time.Duration(config.MaxHostedCacheTTLSeconds) * time.Second; ttl > maxTTL {
+				ttl = maxTTL
+			}
 		}
-		_ = d.Store.UpsertCacheEntry(a.OrgID, key, "chat", sysHash, paramsHash, string(respJSON), emb, time.Now().Add(ttl))
+		d.Cache.Set(ctx, key, string(respJSON), ttl)
+		// Exact-match responses live in Redis. A durable Postgres copy is only
+		// needed for semantic search, so do not retain response bodies there
+		// unless the organization explicitly opted in.
+		if policy.SemanticCache {
+			emb := currentEmbedding
+			if emb == nil {
+				embedText := systemPrompt(req.Messages) + "\x00" + string(normMsgs)
+				emb = fetchEmbedding(d.Config.MLServiceURL, embedText)
+			}
+			if emb != nil {
+				_ = d.Store.UpsertCacheEntry(a.OrgID, key, "chat", sysHash, paramsHash, string(respJSON), emb, time.Now().Add(ttl))
+			}
+		}
 	}
 
 	body, _ := json.Marshal(openAIEnvelope(requestID, usedModel, content, res))
@@ -558,20 +570,29 @@ func providerCreds(d *Deps, orgID, provider string) (string, string) {
 	}
 	base := defBase[provider]
 	key := ""
+	storedKey := false
 	if cfgs, err := d.Store.ListProviders(orgID); err == nil {
 		for _, c := range cfgs {
 			if c.Provider == provider && c.Enabled {
 				if len(c.APIKeyCipher) > 0 {
+					// A configured secret wins even if decryption fails; do not
+					// silently fall back to the operator's platform credential.
+					storedKey = true
 					if pt, err := auth.Decrypt(d.Config.EncryptionKey, c.APIKeyCipher); err == nil {
 						key = string(pt)
 					}
 				}
-				if c.BaseURL != "" {
+				// Hosted Zuno ignores stored base URLs so a tenant cannot make
+				// the gateway call arbitrary internal addresses (SSRF).
+				if !d.Config.SaaSMode && c.BaseURL != "" {
 					base = c.BaseURL
 				}
 				break
 			}
 		}
+	}
+	if !storedKey {
+		key = providerEnvKey(provider)
 	}
 	return key, base
 }
@@ -723,9 +744,9 @@ func ProxyStreamWithIP(ctx context.Context, d *Deps, a *AuthResult, req models.C
 			// as OpenCode treat the stream as interrupted and retry.
 			final, _ := json.Marshal(map[string]any{
 				"id": requestID, "object": "chat.completion.chunk", "created": time.Now().Unix(),
-				"model": selected,
+				"model":   selected,
 				"choices": []any{map[string]any{"index": 0, "delta": map[string]any{}, "finish_reason": "stop"}},
-				"usage": map[string]any{"prompt_tokens": ch.InputTokens, "completion_tokens": ch.OutputTokens, "total_tokens": ch.InputTokens + ch.OutputTokens},
+				"usage":   map[string]any{"prompt_tokens": ch.InputTokens, "completion_tokens": ch.OutputTokens, "total_tokens": ch.InputTokens + ch.OutputTokens},
 			})
 			_, _ = io.WriteString(w, "data: "+string(final)+"\n\n")
 			_, _ = io.WriteString(w, "data: [DONE]\n\n")

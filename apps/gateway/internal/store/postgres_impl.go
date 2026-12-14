@@ -50,7 +50,7 @@ func (p *Postgres) CreateUser(email, passwordHash string) (*models.User, error) 
 
 func (p *Postgres) GetUserByEmail(email string) (*models.User, error) {
 	u := &models.User{}
-	err := p.pool.QueryRow(ctx(), `SELECT id,email,password_hash,created_at FROM users WHERE email=$1`, email).Scan(&u.ID, &u.Email, &u.PasswordHash, &u.CreatedAt)
+	err := p.pool.QueryRow(ctx(), `SELECT id,email,password_hash,created_at FROM users WHERE lower(email)=lower($1)`, email).Scan(&u.ID, &u.Email, &u.PasswordHash, &u.CreatedAt)
 	return u, err
 }
 
@@ -459,6 +459,14 @@ func (p *Postgres) ListAudit(orgID string, limit int) ([]*models.AuditLog, error
 		out = append(out, a)
 	}
 	return out, rows.Err()
+}
+
+// PurgeExpiredCache removes cache rows whose TTL has elapsed. Expired rows are
+// already ignored by lookups, but hosted deployments should not retain response
+// bodies after their declared cache lifetime.
+func (p *Postgres) PurgeExpiredCache() error {
+	_, err := p.pool.Exec(ctx(), `DELETE FROM cache_entries WHERE expires_at < NOW()`)
+	return err
 }
 
 func (p *Postgres) UpsertCacheEntry(orgID, cacheKey, modelClass, sysHash, paramsHash, response string, embedding []float32, expires time.Time) error {
